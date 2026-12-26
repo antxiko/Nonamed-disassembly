@@ -1,0 +1,1 @@
+# Sin BIOS: el juego se ejecuta con RAM en la pagina 0, asi que ninguna llamada es a la BIOS.

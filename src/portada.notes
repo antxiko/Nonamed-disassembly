@@ -1,0 +1,72 @@
+# Generado por work/notas.py
+B 0x9e98 ===== LA PANTALLA DE CARGA =====
+B 0x9e98 Primer fichero "noname" de la cinta: 0x9E98-0xBAFF. Se pinta y se queda mientras cargan los otros dos.
+B 0x9e98 La imagen es una pantalla del Spectrum: el dibujo (0xA000) y los atributos (0xB800), tercio a tercio.
+L 0x9e98 pinta_portada SCREEN 2 y los tres tercios de la imagen
+C 0x9e98 SCREEN 2
+C 0x9e9b el dibujo del tercio de arriba
+C 0x9ea1 y sus atributos
+C 0x9ea7 lo pasa al VDP
+C 0x9eaa el del medio
+C 0x9eb0 y sus atributos
+C 0x9eb6 al VDP
+C 0x9eb9 el de abajo
+C 0x9ebf y sus atributos
+C 0x9ec5 al VDP
+C 0x9ec8 vuelve al BASIC, que sigue cargando
+D 0x9ec9 0x9ecb origen_dibujo De donde sale el dibujo. En la cinta, lo que dejo la ultima ejecucion
+F 0x9ec9 w1
+D 0x9ecb 0x9ecd origen_colores De donde salen los atributos
+F 0x9ecb w1
+L 0x9ecd pasa_tercio Ocho filas: el dibujo de cada una y su color. La misma rutina, algo retocada, esta en el juego (0xEB7B)
+C 0x9ecd el dibujo
+C 0x9ed1 la direccion de la imagen
+C 0x9ed4 lo que queda es la direccion en el VDP
+C 0x9ed6 32 caracteres, sin uso
+C 0x9ed9 ocho filas
+C 0x9edb las que quedan
+C 0x9edc y la direccion en el VDP
+C 0x9ede que la interrupcion no toque el VDP a medias
+C 0x9edf mitad baja
+C 0x9ee2 bit 6: para escribir
+C 0x9ee4 mitad alta
+C 0x9ee6 la misma fila en la tabla de colores
+C 0x9ee9 la deja en el ld hl,nn de 0x9F1A
+C 0x9eec la fila de la imagen
+C 0x9eef 32 caracteres
+C 0x9ef1 el dibujo
+C 0x9ef4 y a por el color
+L 0x9ef6 pasa_fila Los dibujos de B caracteres
+C 0x9ef8 ocho lineas
+C 0x9efa una linea
+C 0x9efb la siguiente esta 256 bytes mas alla
+C 0x9efc al VDP
+C 0x9f02 el caracter de la derecha
+C 0x9f06 el color de la fila
+C 0x9f09 la fila siguiente
+C 0x9f0c 32 bytes mas
+C 0x9f14 256 bytes mas en el VDP
+C 0x9f16 quedan filas
+L 0x9f1a colorea_fila 32 atributos, traducidos
+C 0x9f1a el 0 lo cambia 0x9EE9
+C 0x9f1e otra vez sin interrupciones
+C 0x9f1f la direccion de los colores
+C 0x9f24 los atributos
+C 0x9f27 32
+C 0x9f29 la tabla de atributo a color
+C 0x9f2d el atributo
+C 0x9f2e es el indice de la instruccion siguiente
+C 0x9f31 su color
+C 0x9f35 el mismo en las ocho lineas
+C 0x9f3d el atributo siguiente
+C 0x9f40 por donde sigue la proxima fila
+D 0x9f44 0x9f5f resto_de_version_vieja Lo que queda de una version anterior del bucle, con los ocho out seguidos. No llega nadie
+F 0x9f44 16
+D 0x9f5f 0x9f80 resto_de_memoria Lo que hubiera en la memoria al grabar la cinta
+F 0x9f5f 16
+D 0x9f80 0xa000 colores_del_msx De atributo del Spectrum a color del MSX. Es la misma tabla que lleva el juego en 0x986D
+F 0x9f80 16
+D 0xa000 0xb800 imagen El dibujo, 6.144 bytes con el orden de lineas de la pantalla del Spectrum
+F 0xa000 32
+D 0xb800 0xbb00 atributos Sus 768 atributos
+F 0xb800 32

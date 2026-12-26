@@ -1,0 +1,2202 @@
+# Generado por work/notas.py a partir de work/notas/nonamed*.txt
+D 0x5000 0x5800 marcador El marcador, 256x64: el dragon, el libro abierto con las vidas y el mago. Orden de lineas del Spectrum. Queda en el tercio de abajo de la pantalla en RAM
+F 0x5000 32
+D 0x5800 0x5a00 hueco_atributos Los atributos de los dos tercios de arriba, en RAM. No vienen en la cinta
+F 0x5800 16
+D 0x5a00 0x5b00 atributos_del_marcador Los atributos del marcador, 8 filas de 32
+F 0x5a00 32
+D 0x5b00 0x5d8e hueco_variables Las variables (0x5B00-0x5B28, 0x5BE1, 0x5BE2 y 0x5BE7). No vienen en la cinta: 0x85AA las pone a cero
+F 0x5b00 16
+B 0x5d8e ===== LOS ENEMIGOS, EL DRAGON, EL MAGO Y EL FINAL =====
+B 0x5d8e Este trozo vive debajo del BASIC, en RAM. El juego dibuja en una pantalla al estilo del Spectrum: el dibujo en
+B 0x5d8e 0x4000-0x57FF y los atributos en 0x5800-0x5AFF; las rutinas de 0xEA3D la pasan al VDP.
+B 0x5d8e Variables que mas salen: 0x5B00 X del heroe, 0x5B01 Y, 0x5B02 postura (0 de pie, 1 agachado, 2 salto, 4 cuerda,
+B 0x5d8e 8 patada), 0x5B03 dibujo, 0x5B04 columna del mapa en el borde izquierdo, 0x5B08 hacia donde mira (0 derecha),
+B 0x5d8e 0x5B13 posicion en el castillo: la columna del borde izquierdo de la pantalla.
+L 0x5d8e v_enemigos
+L 0x5d91 v_escribe
+L 0x5d94 v_dragon
+L 0x5d97 v_mago
+L 0x5d9a v_final
+L 0x5d9d v_muere
+L 0x5da0 v_escribe_letra
+C 0x5d8e el enemigo, una vez por cuadro
+C 0x5d91 un texto
+C 0x5d94 al llegar a la posicion 0x140
+C 0x5d97 al llegar a la posicion 0x2E0
+C 0x5d9a la patada a la puerta
+C 0x5d9d el heroe muere
+C 0x5da0 una sola letra
+D 0x5da3 0x5db1 t_una_vida_menos "UNA VIDA MENOS"
+F 0x5da3 14
+L 0x5db1 mueve_enemigo Uno como mucho a la vez. Si no hay, decide si sale otro
+C 0x5db1 lo que quedo del ultimo demonio, si esta a la vista
+C 0x5db4 el tipo de enemigo, 0 si no hay
+C 0x5db8 hay uno: moverlo
+C 0x5dbb no hay: segun la posicion en el castillo
+C 0x5dbe la sala del dragon empieza en 0x120
+C 0x5dc6 antes de ella si salen enemigos
+C 0x5dc9 y acaba en 0x140
+C 0x5dcf despues tambien
+C 0x5dd2 en la sala del dragon no sale ninguno
+C 0x5dd6 el dragon sigue vivo: lo pinta el mapa
+C 0x5dd7 vencido: se borra en cada cuadro
+L 0x5ddb saca_enemigo Elige tipo al azar
+C 0x5dde desde 0x2C0, cerca del mago, tampoco salen
+C 0x5de5 un numero al azar
+C 0x5de8 de 0 a 7
+C 0x5dea con 6 y 7 no sale nada
+C 0x5ded el tipo; 0 es que tampoco sale
+C 0x5df4 de que lado salio la ultima vez el de este tipo
+C 0x5df9 ahora por el otro
+C 0x5dfb 0: va hacia la izquierda; 1: hacia la derecha
+C 0x5dfe la direccion en la tabla, en DE
+C 0x5e00 si el heroe esta pegado a ese lado, vuelve sin sacarlo
+C 0x5e04 lo recuerda para la proxima vez
+C 0x5e05 el tipo
+C 0x5e07 1: pajaro
+C 0x5e0c 2: demonio
+C 0x5e11 3: esqueleto
+C 0x5e16 4: hacha
+C 0x5e1b 5 (y 0): rueda
+L 0x5e1e pon_enemigo Lo comun a todos: DE sitio, HL lista de dibujos, BC tamano, A ultimo dibujo
+C 0x5e1e la lista de dibujos
+C 0x5e21 alto y ancho
+C 0x5e25 el ultimo dibujo de la vuelta
+C 0x5e28 el tipo, que ya esta guardado
+C 0x5e2a hacia donde va
+C 0x5e2e a la izquierda: sale por la derecha, como dice DE
+C 0x5e31 a la derecha: sale por la columna 0
+C 0x5e33 columna e Y
+C 0x5e36 vive 60 cuadros
+L 0x5e3c sigue_enemigo Un paso del que hay
+C 0x5e3c cayendo por un hueco
+C 0x5e40 solo la rueda
+C 0x5e43 la rueda mira si tiene suelo
+C 0x5e46 la columna
+C 0x5e4a hacia donde va
+C 0x5e4d 0 o 2
+C 0x5e4e menos uno: un paso de 8 pixeles a un lado o al otro
+C 0x5e56 el tipo da el limite de la derecha
+C 0x5e59 30 para el pajaro y el esqueleto, de tres columnas
+C 0x5e65 28 para el demonio, de cinco
+C 0x5e6c 31 para el hacha y la rueda
+L 0x5e6e comprueba_borde La columna, contra el limite de su tipo
+C 0x5e6f por la izquierda pasa a 255, que tambien se sale
+C 0x5e70 sigue en la pantalla
+L 0x5e73 quita_enemigo No hay enemigo
+C 0x5e74 ni nada cayendo
+L 0x5e7b gasta_vida_enemigo Los cuadros que le quedan
+C 0x5e82 aun le quedan
+C 0x5e85 se acabo: desaparece solo
+C 0x5e89 el dibujo de detras del ultimo, el mas pequeno
+L 0x5e8f pisa_otra_vez
+C 0x5e8f otra vez el suelo, ya en la columna nueva
+L 0x5e92 dibujo_siguiente El dibujo que toca
+C 0x5e97 tras el ultimo, el primero
+L 0x5ea4 dibuja_enemigo El dibujo A de su lista, y si toca al heroe
+C 0x5ea7 dos bytes por dibujo
+C 0x5eac la direccion del dibujo
+C 0x5eb0 alto y ancho
+C 0x5eb4 columna e Y
+C 0x5eb8 de columnas a pixeles
+C 0x5ebe su color
+C 0x5ec1 el tamano, para la cuenta del choque
+C 0x5ec2 lo dibuja
+C 0x5ec5 la X y la Y del heroe
+C 0x5ec8 el heroe mide 30 lineas y 3 columnas
+C 0x5ecb segun la postura
+C 0x5ed3 no esta agachado
+C 0x5ed6 agachado, 24 lineas
+L 0x5edb mide_en_salto
+C 0x5edc en un salto
+C 0x5ee0 dando una patada
+C 0x5ee3 en la cuerda, 28 lineas y 2 columnas
+L 0x5ee9 mide_de_pie De pie solo cuenta la columna del medio
+L 0x5ef2 mide_en_patada Cuatro columnas y 24 lineas
+L 0x5ef5 mira_choque Los dos rectangulos, uno contra otro
+C 0x5ef6 la X del heroe, en columnas
+C 0x5efc el pie del heroe
+C 0x5eff la Y del enemigo
+C 0x5f03 el enemigo esta por debajo
+C 0x5f07 el pie del enemigo
+C 0x5f0b esta por encima
+C 0x5f0d el borde derecho del heroe
+C 0x5f13 el enemigo esta mas a la derecha
+C 0x5f17 el borde derecho del enemigo
+C 0x5f1b esta mas a la izquierda
+C 0x5f1c se tocan: segun el tipo
+C 0x5f21 al esqueleto se le puede dar una patada
+C 0x5f26 y al demonio
+L 0x5f29 mata_al_heroe
+C 0x5f2b lo mira 0x9030 al acabar el cuadro
+L 0x5f2f patada_al_esqueleto
+C 0x5f32 no esta dando una patada
+C 0x5f37 hacia donde va el esqueleto
+C 0x5f3b hacia donde mira el heroe
+C 0x5f3f no lo tiene de frente: no vale
+C 0x5f42 el golpe: un ruido corto
+C 0x5f47 y desaparece
+L 0x5f4a patada_al_demonio
+C 0x5f4d no esta dando una patada
+C 0x5f52 hacia donde va el demonio
+C 0x5f56 hacia donde mira el heroe
+C 0x5f5a no lo tiene de frente
+C 0x5f5d el tono de salida
+C 0x5f63 se encoge en tres dibujos
+L 0x5f65 encoge_demonio
+C 0x5f66 el fondo limpio
+C 0x5f6b 0, 1 y 2
+C 0x5f72 los tres dibujos del demonio encogiendose
+C 0x5f7a en el sitio donde estaba
+C 0x5f84 40 lineas y 5 columnas
+C 0x5f87 verde
+C 0x5f8c el heroe
+C 0x5f8f a la pantalla
+C 0x5f92 el tono
+C 0x5f95 cada vez mas grave
+C 0x5f9c la duracion del pitido del Spectrum: aqui no la usa nadie
+C 0x5f9f suena
+C 0x5fa5 silencio
+C 0x5faa deja un resto en el suelo
+C 0x5fad la columna del demonio
+C 0x5fb0 dos mas alla, el centro
+C 0x5fb2 a pixeles
+C 0x5fb8 la X del resto
+C 0x5fbb y su Y: el suelo
+C 0x5fc0 lo dibuja ya
+C 0x5fc3 y no hay enemigo
+L 0x5fc6 dibuja_resto Lo que queda del demonio, mientras no salga de la pantalla
+C 0x5fc6 hay algo
+C 0x5fcb donde
+C 0x5fcf 8 x 8
+C 0x5fd5 verde
+L 0x5fda cae_enemigo
+C 0x5fda solo puede caer la rueda
+L 0x5fe4 cae_rueda
+C 0x5fe7 ya ha salido por abajo
+C 0x5ff0 cuatro lineas mas abajo
+C 0x5ff5 siempre el mismo dibujo
+C 0x5ff9 y sigue en la pantalla
+L 0x6004 mira_suelo_rueda La rueda, y solo ella, cae por los huecos
+C 0x600a su columna
+C 0x6010 los atributos de la fila 14: el suelo
+C 0x6015 con color: hay suelo
+C 0x6018 la columna de al lado
+C 0x601c no hay en ninguna: no vuelve a quien llamo
+C 0x601f a caer
+C 0x6022 y la dibuja
+L 0x6025 saca_pajaro Tipo 1. Vuela a la altura de la cabeza: hay que agacharse
+C 0x6025 sus cinco dibujos
+C 0x602b les da la vuelta, para que miren al otro lado
+C 0x602e linea 0x40, por la derecha
+C 0x6031 ocho pasos de aleteo
+C 0x6034 24 lineas, 3 columnas
+C 0x6037 azul celeste
+C 0x603c el ultimo es el 7
+L 0x6041 saca_demonio Tipo 2. Cinco columnas de ancho: hay que darle una patada
+C 0x6041 sus dibujos, en dos tandas porque la cuenta es de un byte
+C 0x6053 linea 0x48
+C 0x6056 dos dibujos
+C 0x6059 40 lineas, 5 columnas
+C 0x605c verde
+L 0x6066 saca_esqueleto Tipo 3
+C 0x6066 sus cuatro dibujos: 0 son 256 filas
+C 0x606f los de 0x9B80; las 64 filas llegan hasta el pequeno, el de desaparecer
+C 0x6078 linea 0x50, la del heroe
+C 0x607b cuatro pasos
+C 0x6081 blanco
+L 0x608b saca_hacha Tipo 4. Pasa a la altura del pecho
+C 0x6091 le da la vuelta
+C 0x6097 linea 0x48
+C 0x609a 16 x 16
+C 0x609d azul celeste
+L 0x60a7 saca_rueda Tipo 5. Rueda por el suelo: hay que saltarla. No le da la vuelta porque es redonda
+C 0x60aa linea 0x60
+C 0x60b0 amarillo
+B 0x60ba --- Los textos: letras de 16x16 (0x8B20) y las estrechas, de 8x16 (0x8FC0)
+L 0x60ba escribe B letras desde DE, en HL de la pantalla
+C 0x60ba el codigo de la letra
+L 0x60bb escribe_letra La letra A, B veces
+C 0x60be desde 0x45 son de una columna
+C 0x60c3 32 bytes por letra
+C 0x60cb 0x8720 + 0x20 x 32 = 0x8B20: la primera es el espacio
+C 0x60d2 16 lineas
+L 0x60d4 linea_de_letra
+C 0x60d4 la mitad izquierda
+C 0x60d8 la derecha
+C 0x60dc la linea de abajo
+C 0x60e2 dos columnas mas alla
+L 0x60e3 letra_siguiente
+C 0x60e6 quedan letras
+L 0x60ea letra_estrecha La I, los dos puntos, el punto y el guion
+C 0x60ea 16 bytes por letra
+C 0x60f3 sus dibujos
+C 0x60f8 el sitio, sin sacarlo de la pila
+L 0x60fc linea_estrecha
+C 0x60fe la linea de abajo
+C 0x6105 una columna mas alla
+L 0x6108 a_atributo De la direccion del dibujo (alto en H) a la de su atributo. Hace lo mismo que 0x921E
+C 0x6109 el tercio
+C 0x610b un sra por cada bit
+C 0x6111 los atributos empiezan en 0x5800
+B 0x6115 --- Muere el heroe
+L 0x6115 muere
+C 0x6115 todo de amarillo
+C 0x6117 borra los dos tercios de arriba
+C 0x611a una linea de rojo, la fila 9
+C 0x6127 "UNA VIDA MENOS"
+C 0x612a en la fila 8
+C 0x6132 a la pantalla
+C 0x6135 FALLO: la duracion, que aqui no usa nadie. Sin ella las sesenta notas caben en una centesima de segundo
+C 0x6138 el tono de salida
+C 0x613b 60 notas
+L 0x613d nota_de_muerte
+C 0x6140 suena
+C 0x6145 un poco mas grave
+C 0x614c silencio
+C 0x614f las vidas
+C 0x6153 a cero: se acabo, y vuelve al menu (0x8735)
+C 0x6154 resta 0x5B28, que vale 1, o 0 si se empezo con el 0 pulsado. FALLO: 0x5B28 es tambien la mitad alta del puntero del azar (0x5B27)
+C 0x615b la cifra: 0x21 es el 0
+C 0x615d en la pagina derecha del libro
+C 0x6165 el marcador, a la pantalla
+C 0x6168 de pie
+C 0x616c sin enemigo
+C 0x616f y vivo
+C 0x6172 en el suelo
+C 0x6177 esta en una punta de la sala
+C 0x617d si: se queda donde estaba
+C 0x617f si no, al centro
+L 0x6184 espera_y_sigue
+C 0x6184 un momento
+C 0x6187 espera una tecla
+C 0x618a y al bucle del juego
+D 0x618d 0x618f prestada Una palabra de trabajo: el tono que cae (0x5F60), por donde va la estrella (0x6313) o la espera del final (0x63B5)
+F 0x618d w1
+B 0x618f --- El dragon: la posicion 0x140, el fondo de su sala
+L 0x618f dragon
+C 0x6192 la X del heroe
+C 0x6193 en el centro
+C 0x6198 el dragon esta vencido
+C 0x619c si: nada que hacer
+C 0x619f lo planta en el suelo, quieto
+C 0x61a6 el dibujo de estar de pie
+C 0x61aa trae la estrella del mago
+C 0x61ae si: se la lanza
+C 0x61b1 mira un byte del mapa que no cambia nunca: 0xDCEE es la llama de una lampara de la ultima planta
+C 0x61b4 vale 0x30 o 0x31, asi que la llamada se hace siempre. El byte del dragon es otro: resto de otra version del mapa
+C 0x61b6 cambia la boca del dragon: la abre
+C 0x61b9 el fondo
+C 0x61bc y el heroe
+C 0x61bf la llamarada pequena
+C 0x61c2 24 lineas, 5 columnas
+C 0x61c8 roja
+C 0x61cd corrige dos colores que ha pisado: el verde del dragon
+C 0x61d4 y el centro de la llama, rojo sobre amarillo
+C 0x61da un ruido largo
+C 0x61df otra vez la boca
+C 0x61e8 la llamarada grande
+C 0x61eb 7 columnas
+C 0x61f6 los mismos retoques
+C 0x6206 otro ruido
+C 0x620b lo devuelve una columna atras
+C 0x6211 y al mapa tambien
+C 0x6217 y muere
+L 0x621a lanza_estrella Con la estrella del mago: cuatro pasos hacia el dragon
+L 0x621c paso_estrella
+C 0x621d el fondo
+C 0x6220 el heroe
+C 0x6223 las casillas animadas
+C 0x6226 que lo negro se vea
+C 0x622b de 0 a 3
+C 0x622e delante del heroe
+C 0x6231 cada paso, una columna mas
+C 0x6233 el destello: cuatro dibujos
+C 0x6239 letras 0x3C a 0x3F
+C 0x6243 el marcador
+C 0x6246 la pantalla
+C 0x6249 un chasquido
+C 0x6251 ya no tiene la estrella
+C 0x6255 el dragon, vencido
+C 0x625a el hueco del libro
+C 0x625d en blanco
+C 0x6267 y sigue el bucle
+L 0x626a llave La llave que guardaba el dragon
+C 0x626a al llegar a la X 0xC8, donde estaba el dragon
+C 0x626f ya tiene la llave
+C 0x6276 de pie
+C 0x627b la llave cae desde arriba
+C 0x627e 40 pasos
+L 0x6280 paso_llave
+C 0x6282 el fondo
+C 0x6285 sin dragon
+C 0x628a la llave
+C 0x628e dos lineas mas abajo
+C 0x6295 el heroe
+C 0x6298 a la pantalla
+C 0x629b un ruido corto
+C 0x62a4 ya la tiene
+C 0x62a9 en la pagina izquierda del libro
+C 0x62ae el dibujo de la llave
+L 0x62b9 dibuja_llave 8 x 8, verde
+C 0x62ba el dibujo
+C 0x62bd ocho lineas
+C 0x62c8 su atributo
+C 0x62cd y el de debajo, porque baja de dos en dos lineas
+L 0x62d4 borra_dragon Un rectangulo negro de 88 lineas y hasta 11 columnas donde el mapa pinta el dragon
+C 0x62d4 la posicion, solo la parte baja
+C 0x62d7 desde 0x136 empieza a verse
+C 0x62dc a la instruccion de 0x62E9: cuantas columnas se ven
+C 0x62df el final de la fila 3
+C 0x62e3 tantas columnas antes, hasta el borde derecho
+C 0x62e5 88 lineas
+L 0x62e7 linea_sin_dragon
+C 0x62e9 el 11 lo ha cambiado 0x62DC
+L 0x62eb borra_columna
+C 0x62f0 la linea de abajo
+B 0x62f7 --- El mago: la posicion 0x2E0, el final de la planta de arriba
+L 0x62f7 mago
+C 0x62fa no deja pasar de la X 0xC0
+C 0x62ff ahi lo para
+C 0x6304 de pie
+L 0x6309 mira_calaveras
+C 0x6309 trae las 20 calaveras
+C 0x630d no: el mago no hace nada
+C 0x6310 la estrella sale de la vara del mago
+C 0x6316 ocho pasos
+C 0x6319 el heroe, parado
+L 0x631c paso_estrella_del_mago
+C 0x631d el fondo
+C 0x6320 el heroe
+C 0x6323 las casillas animadas
+C 0x6326 por donde va
+C 0x6329 una columna a la izquierda
+C 0x632a y cuatro lineas mas abajo
+L 0x632c baja_estrella
+C 0x6334 el destello: cuatro dibujos
+C 0x633f una letra
+C 0x6344 que lo negro se vea
+C 0x6347 el marcador
+C 0x634a la pantalla
+C 0x634d un chasquido
+C 0x6355 ya no lleva las calaveras
+C 0x6359 lleva la estrella
+C 0x635e y sigue el bucle
+L 0x6361 espera_larga
+C 0x6361 22.000 vueltas
+L 0x6364 espera_bc
+B 0x636a --- El final: la patada a la puerta de la entrada, con la llave
+L 0x636a final
+C 0x636a el fondo
+C 0x636d los pedazos de la puerta
+C 0x6370 delante del heroe
+C 0x6373 16 lineas, 3 columnas
+C 0x6379 el heroe con la pierna en alto
+C 0x637f el golpe
+C 0x6381 suena
+C 0x6387 el heroe, en el centro
+C 0x638e de pie, mirando a la izquierda
+C 0x6395 seis pasos
+L 0x6397 sale_volando El heroe sube hacia la izquierda
+C 0x6399 con los pedazos de fondo
+C 0x639f 4 pixeles a la izquierda
+C 0x63a5 y 4 lineas arriba
+C 0x63ab ajusta la altura
+C 0x63b2 la primera espera de la caida
+C 0x63b8 ocho pasos
+L 0x63ba baja Baja cada vez mas deprisa
+C 0x63c3 4 lineas abajo
+C 0x63cd una espera mas corta cada vez
+C 0x63d6 el dibujo del paso de andar
+C 0x63df lo dibuja encima
+C 0x63e8 todo negro
+C 0x63eb prepara la musica
+C 0x63ee y la enciende
+C 0x63f1 desde arriba
+C 0x63f5 20 pasos
+L 0x63f7 cae_junto_a_la_puerta
+C 0x63f9 otra pantalla: solo la puerta y el suelo
+C 0x63ff 4 lineas mas abajo
+C 0x6406 agachado: el golpe de la caida
+C 0x6411 suena
+C 0x6416 se levanta
+C 0x641f tres pasos
+L 0x6421 se_aparta Anda hacia la izquierda
+C 0x6426 8 pixeles
+C 0x6431 el dibujo siguiente
+C 0x643a se para
+C 0x6443 11 dibujos
+L 0x6445 mueve_puerta La hoja de la puerta
+C 0x6446 de 0 a 10
+C 0x644d la lista: baja, sube un poco, baja...
+C 0x6454 el hueco de la puerta
+C 0x6457 48 lineas, 4 columnas
+C 0x645a la dibuja
+C 0x6463 los golpes contra el suelo: en el cuarto paso
+L 0x6467 golpe_de_puerta
+C 0x6467 un ruido
+L 0x646e otros_golpes
+C 0x646e en el octavo
+C 0x6472 y en el ultimo
+L 0x6476 pausa_de_puerta
+C 0x647c cinco pasos mas
+L 0x647e cruza_la_puerta Y pasa por ella, hacia la izquierda
+C 0x6498 la vuelta al bucle del juego, fuera: volvera a 0x8735
+C 0x6499 el juego, terminado
+L 0x64a1 escena_dentro El fondo sin los pedazos y el heroe. A no es cero: sin dibujar al heroe
+C 0x64a2 el fondo
+C 0x64a5 16 lineas
+C 0x64a7 donde estaba la puerta
+L 0x64aa quita_pedazos
+C 0x64ba solo el fondo
+C 0x64bd el heroe
+C 0x64c0 a la pantalla
+L 0x64c3 espera_escena
+C 0x64c3 5.000 vueltas
+L 0x64ca escena_de_la_puerta La puerta con su arco y el suelo. A distinto de cero: con la hoja en el suelo
+C 0x64cb borra el dibujo
+C 0x64d7 y todo de amarillo
+C 0x64e4 la puerta con su arco de piedra
+C 0x64ea 64 lineas, 8 columnas
+C 0x64f0 la hoja de madera
+C 0x64f3 6 filas
+L 0x64f8 fila_de_puerta
+C 0x64f9 4 columnas de rojo
+C 0x6505 las dos esquinas de arriba, amarillas: son el arco
+C 0x650e con la puerta entera
+C 0x6511 la puerta en el suelo
+L 0x651d suelo_de_la_puerta
+C 0x651d la fila 15: el suelo
+C 0x6523 30 columnas
+C 0x6526 rojo de fondo
+C 0x652a la fila 14: el borde del suelo
+C 0x652d seis tandas de cinco casillas
+L 0x652f tanda_de_borde
+C 0x652f la casilla del borde
+L 0x6534 una_de_borde
+L 0x6538 linea_de_borde
+C 0x653b la linea de abajo
+C 0x6546 la fila 15
+C 0x6549 15 parejas de casillas
+L 0x654b pareja_de_suelo
+L 0x6550 una_losa
+L 0x6554 linea_de_losa
+C 0x6562 el heroe
+C 0x6565 a la pantalla
+L 0x656b quita_negro Los atributos a cero pasan a amarillo, para que se vea lo que se dibuje encima
+C 0x656e 14 filas
+C 0x6573 ya tenia color
+L 0x6577 atributo_siguiente
+L 0x657e copia_dibujo Un dibujo sin mascara: DE a HL, B lineas de C columnas
+C 0x657f a la instruccion de 0x6583: las columnas
+L 0x6582 linea_de_dibujo
+L 0x6585 columna_de_dibujo
+C 0x658d la linea de abajo
+D 0x6593 0x659f relleno_1 Relleno
+F 0x6593 16
+D 0x659f 0x665f d_puerta_baja La hoja de la puerta casi caida, 48 lineas de 4 columnas
+F 0x659f 4
+B 0x665f --- Restos del Spectrum. Estas tres rutinas no las llama nadie: usan el BEEPER de la ROM del Spectrum (0x03B5) y
+B 0x665f su puerto 0xFE, que en el MSX no son nada
+L 0x665f resto_pitido
+C 0x665f el dibujo del destello de la estrella
+C 0x6666 el tono, segun el destello
+C 0x666e la duracion
+C 0x6671 0x03B5 es la rutina BEEPER de la ROM del Spectrum
+L 0x6675 resto_ruido_1
+C 0x6675 lee la ROM: ruido
+C 0x6678 la duracion de salida
+C 0x667f un bit cualquiera
+C 0x6680 el del altavoz
+C 0x6682 el puerto del altavoz y el borde en el Spectrum
+C 0x668b cada vez dura mas
+L 0x6693 resto_ruido_2 Lo mismo, pero cada vez dura menos
+C 0x669f el altavoz del Spectrum
+C 0x66a7 cada vez dura menos
+D 0x66b0 0x66c0 animadas_sin_calaveras Lo que va en 0x9961 al empezar: las dos casillas del humo de la vara del mago y seis ceros
+F 0x66b0 w1
+B 0x66c0 --- Los dibujos con mascara: primero el dibujo y detras la mascara, del mismo tamano
+D 0x66c0 0x6cc0 d_heroe_anda El heroe andando: ocho dibujos de 24x32, 192 bytes cada uno con su mascara
+F 0x66c0 3
+D 0x6cc0 0x6d80 d_heroe_de_pie De pie
+F 0x6cc0 3
+D 0x6d80 0x6e80 d_heroe_patada La patada, 32x32
+F 0x6d80 4
+D 0x6e80 0x6f10 d_heroe_agachado Agachado, 24x24
+F 0x6e80 3
+D 0x6f10 0x6fd0 d_puerta_caida La puerta en el suelo, 48 lineas de 4 columnas, sin mascara
+F 0x6f10 4
+D 0x6fd0 0x7000 vacio_1 Ceros
+F 0x6fd0 16
+D 0x7000 0x7800 casillas_0 Las 256 casillas de 8x8 del mapa
+F 0x7000 8
+D 0x7800 0x7d98 casillas_1 179 casillas mas, las de los atributos con el bit 7. La 44 (0x7960) es la llave
+F 0x7800 8
+D 0x7d98 0x7da0 relleno_2 Una casilla que el mapa no usa
+F 0x7d98 8
+D 0x7da0 0x7fa0 d_puerta_del_castillo La puerta del final, 64x64, sin mascara
+F 0x7da0 8
+D 0x7fa0 0x7fd0 d_pedazos Los pedazos que saltan, 24x16, sin mascara
+F 0x7fa0 3
+D 0x7fd0 0x7fd1 relleno_3 Un cero
+F 0x7fd0 1
+D 0x7fd1 0x7ff9 sitios_de_calaveras Las 20 calaveras: direccion del atributo en el mapa menos 0xEBB0. 0x86FC las vuelve a poner en cada partida
+F 0x7fd1 w1
+D 0x7ff9 0x7ffd relleno_4 Cuatro bytes que nadie lee: el bucle son 20
+F 0x7ff9 4
+D 0x7ffd 0x84d0 hueco_ranura No viene en la cinta. 0x84CF guarda la ranura de la RAM (0x9C6D)
+F 0x7ffd 16
+B 0x84d0 ===== EL ARRANQUE, EL MENU Y LOS MANDOS =====
+B 0x84d0 El tercer fichero "noname" (0x84D0-0xDE76) empieza por esta tabla de saltos.
+L 0x84d0 v_arranque
+L 0x84d3 v_menu
+L 0x84d6 v_tono
+L 0x84d9 v_vuelca_marcador
+L 0x84dc v_vuelca
+L 0x84df v_espera_tecla
+L 0x84e2 v_ruido
+L 0x84e5 v_mandos
+L 0x84e8 v_borra
+L 0x84eb v_vuelca_icono
+L 0x84ee v_silencio
+L 0x84f1 v_linea_abajo
+C 0x84d0 aqui salta el BLOAD ,R
+C 0x84d3 al menu: nadie usa este hueco, 0x8666 lo llama directo
+C 0x84d6 un tono en la voz B
+C 0x84d9 el tercio de abajo, al VDP
+C 0x84dc los dos de arriba, al VDP
+C 0x84df espera una tecla o el boton
+C 0x84e2 un ruido
+C 0x84e5 lee teclado o mando
+C 0x84e8 borra la pantalla en RAM, de color A
+C 0x84eb solo el icono del libro, al VDP
+C 0x84ee calla la voz B
+C 0x84f1 HL, una linea mas abajo
+L 0x84f4 arranca
+C 0x84f4 la pagina 1, 0x4000
+C 0x84f6 la ranura de la RAM que encontro 0x9C56. Si vale 0xFF no hay, y nadie lo mira
+C 0x84f9 fuera el BASIC: ahora ahi esta lo que copio 0x9BF6
+C 0x84fc la musica, el fin del mapa y las rutinas del VDP
+C 0x84ff detras de este fichero, donde el mapa sigue sin corte
+C 0x8502 4.096 bytes: 391 son relleno
+C 0x8505 y 0x4000 queda libre para la pantalla
+C 0x8507 la primera columna del marcador
+C 0x850a la guarda: el menu borra o pisa la original
+C 0x850d 64 lineas
+L 0x850f guarda_columna En el orden en que caen en la memoria, no de arriba abajo
+C 0x8512 32 bytes mas alla
+L 0x851a menu Pinta el menu entero y, con la puesta en escena, espera la eleccion
+C 0x851a apaga los colores
+C 0x851d de negro
+C 0x851e borra
+C 0x8521 el icono del libro, en la pagina izquierda
+C 0x8524 vacio
+C 0x852b y la cifra de las vidas, en la derecha
+C 0x852e un 5
+C 0x8535 NACHO Y PEDRO
+C 0x8540 GRAFICOS POR
+C 0x854b TOMAS Y JAVIER
+C 0x8556 estas tres lineas van al tercio de abajo del VDP, y se borran de la RAM
+C 0x8559 - NONAMED -
+C 0x8564 PROGRAMADO POR
+C 0x856f 1.-TECLADO
+C 0x857a 2.-JOYSTICK
+C 0x8585 R.-REDEFINIR
+C 0x8590 los dos tercios de arriba, al VDP
+C 0x8593 un color por fila
+C 0x8596 a los atributos en RAM
+C 0x8599 16 filas
+L 0x859b fila_de_color
+C 0x859e 32 columnas
+C 0x85a7 y a la pantalla, de izquierda a derecha y con un tono que sube
+C 0x85aa las variables, a cero
+C 0x85b6 el heroe, en la linea 0x40
+C 0x85bb entra en escena
+L 0x85be escena_del_menu Un cuadro: la cuerda, los dos suelos y el heroe
+C 0x85be 80 lineas
+C 0x85c0 el rincon de la izquierda
+L 0x85c3 borra_linea
+C 0x85c4 10 columnas
+L 0x85c6 borra_byte
+C 0x85cc la linea de abajo
+C 0x85d2 la cuerda, columna 5
+C 0x85d5 la casilla del gancho
+C 0x85db nueve trozos
+L 0x85dd trozo_de_cuerda
+C 0x85e5 la punta
+C 0x85eb cinco casillas de suelo junto a la opcion 1
+C 0x85f0 cinco casillas seguidas, desde 0x71C0
+L 0x85f3 suelo_de_arriba
+C 0x85fb diez junto a la opcion 2, en dos tandas
+L 0x8600 suelo_de_abajo
+L 0x8606 casilla_de_suelo
+C 0x8612 los colores: el gancho, azul celeste
+C 0x861b la cuerda, blanca
+L 0x861d color_de_cuerda
+C 0x8622 el suelo de arriba, amarillo
+L 0x8627 color_de_suelo_1
+C 0x862c y el de abajo
+L 0x8631 color_de_suelo_2
+C 0x8636 el heroe
+C 0x8639 a la pantalla
+C 0x863c una espera de 15.000 vueltas
+L 0x863f espera_bc_2
+B 0x8645 --- El heroe entra andando, sube por la cuerda si se elige el teclado, y de una patada se lleva la opcion elegida
+L 0x8645 entra_en_escena
+C 0x8645 cuatro pasos
+L 0x8647 paso_de_entrada
+C 0x864e el dibujo siguiente, de 0 a 7
+C 0x8657 8 pixeles
+C 0x865f en la cuerda
+C 0x8662 la postura: 4
+C 0x8666 espera la eleccion
+C 0x8669 redefinir: con las teclas elegidas, el menu de nuevo
+C 0x866c el mando: 0 teclado, 1 joystick
+C 0x8670 la opcion 2 esta a su altura: no sube
+C 0x8672 la 1 esta arriba: 12 pasos por la cuerda
+L 0x8674 sube_a_la_opcion
+C 0x867c los tres dibujos de trepar
+L 0x8682 paso_de_cuerda
+C 0x8686 4 lineas arriba
+L 0x868c patada_a_la_opcion
+C 0x8691 8 pixeles a la derecha
+C 0x8694 le da la vuelta
+C 0x869a y se la vuelve a dar
+C 0x869e de pie
+C 0x86a5 otro paso
+C 0x86ac la patada
+C 0x86b4 el letrero de la opcion 1
+C 0x86b7 el mando elegido
+C 0x86bd el de la 2
+L 0x86c0 vuela_el_letrero
+C 0x86c0 22 pasos de 8 pixeles
+C 0x86c2 su direccion
+L 0x86c5 paso_del_letrero
+C 0x86c9 16 lineas
+L 0x86cb corre_linea
+C 0x86cd entra negro por la izquierda
+C 0x86cf 21 columnas
+L 0x86d1 corre_byte
+C 0x86de lo que queda sirve de tono
+C 0x86e1 por ocho
+C 0x86e5 cada vez mas agudo
+C 0x86e7 la duracion del Spectrum, sin uso
+C 0x86ed a la pantalla
+C 0x86f3 silencio
+B 0x86f6 --- Una partida nueva
+C 0x86f6 el heroe: X 0x70, Y 0x50
+C 0x86fc las 20 calaveras
+C 0x86ff cuantas
+L 0x8701 pon_calavera
+C 0x8707 la tabla guarda la direccion menos 0xEBB0
+C 0x870c el atributo de la calavera, 0x38: por el la reconoce 0x90D0
+C 0x870f y su casilla
+C 0x8714 la vara del mago, sin el movimiento de la estrella
+C 0x8717 en la lista de casillas animadas
+C 0x871f cinco vidas (0x5B18)
+C 0x8725 la primera columna del mapa
+C 0x872b de pie
+C 0x872f el marcador, a la pantalla
+C 0x8732 a jugar. Vuelve al acabar la partida
+C 0x8735 acabo mirando a la izquierda
+C 0x8739 lo deja mirando a la derecha, que es como tienen que estar los dibujos
+C 0x873c ha terminado el juego
+C 0x8740 si: el mensaje
+L 0x8743 vuelve_al_menu
+C 0x8743 una espera de 65.536 vueltas
+D 0x874c 0x874e colores_del_menu El color de cada fila del menu, con la tabla siguiente
+F 0x874c 2
+D 0x874e 0x8764 colores_del_menu_2 Lo mismo. 0x8821 empieza aqui, pero solo le interesa que el primero sea 0: negro
+F 0x874e 22
+L 0x8764 pinta_casilla Una casilla de DE en HL; HL queda en la fila de abajo y DE en la casilla siguiente
+C 0x8764 ocho lineas
+L 0x8766 linea_de_casilla
+D 0x8770 0x877b t_nonamed "- NONAMED -"
+F 0x8770 11
+D 0x877b 0x8789 t_programado_por "PROGRAMADO POR"
+F 0x877b 14
+D 0x8789 0x8798 t_nacho_y_pedro " NACHO Y PEDRO "
+F 0x8789 15
+D 0x8798 0x87a3 t_teclado "1.-TECLADO "
+F 0x8798 11
+D 0x87a3 0x87ae t_joystick "2.-JOYSTICK"
+F 0x87a3 11
+D 0x87ae 0x87ba t_graficos_por "GRAFICOS POR"
+F 0x87ae 12
+D 0x87ba 0x87c6 t_redefinir "R.-REDEFINIR"
+F 0x87ba 12
+D 0x87c6 0x87d6 t_tomas_y_javier " TOMAS Y JAVIER "
+F 0x87c6 16
+D 0x87d6 0x87e4 t_pulsa_la_tecla "PULSA LA TECLA"
+F 0x87d6 14
+D 0x87e4 0x87e9 t_para "PARA:"
+F 0x87e4 5
+D 0x87e9 0x87f2 t_derecha " DERECHA "
+F 0x87e9 9
+D 0x87f2 0x87fc t_izquierda "IZQUIERDA "
+F 0x87f2 10
+D 0x87fc 0x8805 t_agacharse "AGACHARSE"
+F 0x87fc 9
+D 0x8805 0x880e t_saltar " SALTAR  "
+F 0x8805 9
+D 0x880e 0x8817 t_golpear " GOLPEAR "
+F 0x880e 9
+D 0x8817 0x8821 t_final "DE PUTI...": lo que se lee al terminar el juego
+F 0x8817 10
+L 0x8821 apaga_colores Todo negro, columna a columna
+C 0x8821 el primer byte es 0
+C 0x8824 un nop en lugar del inc de de 0x894B: el mismo color en todas las filas
+C 0x8828 lo pasa
+C 0x882b el inc de, otra vez
+B 0x8831 --- El telon: copia los colores de cada columna del VDP a la de la derecha, con un tono que baja
+L 0x8831 telon
+C 0x8831 el tono
+C 0x8837 una fila mas abajo, 256 menos los 8 que ya ha andado
+L 0x883a columnas
+C 0x883a 31 copias
+C 0x883c la tabla de colores del VDP
+L 0x883f columna_de_color
+C 0x8840 24 filas
+L 0x8842 color_de_fila
+C 0x8842 lee el color
+C 0x8846 la columna de la derecha
+C 0x884a lo escribe
+C 0x884d y en las otras siete lineas
+L 0x884f lineas_de_color
+C 0x8854 otra fila
+C 0x885a el tono
+C 0x885d un poco mas grave
+C 0x8864 suena
+C 0x8867 espera
+C 0x8870 la columna siguiente: ocho inc hl
+C 0x887b silencio
+D 0x887f 0x8881 direccion_o_tono Palabra de trabajo: el letrero que vuela (0x86C2) o el tono del telon (0x8834)
+F 0x887f w1
+L 0x8881 linea_abajo HL a la linea de abajo, en la pantalla del Spectrum
+C 0x8882 la linea dentro de la casilla
+C 0x8886 la ultima
+C 0x8888 las otras: 256 bytes mas
+L 0x888a otra_fila
+C 0x888b ultima linea menos 0x6E0: la primera de la fila siguiente
+C 0x8892 si ha cambiado de tercio
+C 0x8895 si: ya esta
+C 0x8896 no: hay que devolverle las siete lineas
+L 0x889b mensaje_final
+C 0x889b fila 3
+C 0x889e "DE PUTI..."
+C 0x88a6 su color, blanco
+C 0x88ae y la fila de abajo, verde
+C 0x88b6 a la pantalla
+C 0x88b9 sin uso
+C 0x88bc espera una tecla
+L 0x88c2 colorea_17
+L 0x88c4 colorea_bucle
+B 0x88c9 --- Las teclas del menu
+L 0x88c9 menu_eleccion Vuelve con A=0 teclado, A=1 joystick, o acarreo si se ha redefinido
+C 0x88c9 entra dentro del jp de 0xEA55: un inc b, un ex de,hl y al volumen de la musica (0xEAF3)
+C 0x88cc enciende la musica
+L 0x88cf espera_eleccion
+C 0x88cf una tecla: su fila en A y el numero de fila mas uno en B
+C 0x88d2 el boton del mando
+C 0x88d4 joystick
+C 0x88d8 la fila 4
+C 0x88dd la R
+C 0x88df a redefinir
+L 0x88e4 mira_1_y_2
+C 0x88e4 la fila 0
+C 0x88e9 el 1
+C 0x88ed teclado
+C 0x88ee apaga la musica, y ahi se mira si el 0 esta pulsado
+L 0x88f1 mira_2
+C 0x88f1 el 2
+L 0x88f5 elige_joystick
+C 0x88f7 sin acarreo
+B 0x88fb --- Los mandos: bit 0 derecha, 1 izquierda, 2 agacharse, 3 saltar, 4 patada
+L 0x88fb lee_mandos
+C 0x88fb que mando se eligio
+C 0x88ff el teclado
+C 0x8902 mando 1
+C 0x8904 la palanca, de 0 a 8
+C 0x8907 cada direccion, a sus bits
+C 0x890f los guarda
+C 0x8912 el boton
+C 0x8915 la patada
+C 0x8918 todo junto
+D 0x891a 0x8923 palanca Los bits de cada direccion de la palanca: quieto, arriba, arriba y derecha, derecha...
+F 0x891a 9
+L 0x8923 espera_tecla La fila en A y su numero mas uno en B; con el boton, A=0xFF
+C 0x8923 nueve filas: de la 8 a la 0
+L 0x8925 mira_fila
+C 0x8927 lee la fila
+C 0x892a 0xFF: nada pulsado
+C 0x892f el boton del mando 1
+L 0x8938 colores_de_filas Pone los colores del menu
+L 0x893b colores_desde_de Los 24 colores de DE a la primera columna, y el telon los extiende
+C 0x893b los colores del VDP
+C 0x893e 24 filas
+C 0x8940 la tabla de atributos a colores
+L 0x8944 color_de_una_fila
+C 0x8944 el atributo
+C 0x8945 al indice de la instruccion siguiente
+C 0x8948 su color
+L 0x894b siguiente_color El inc de que 0x8821 cambia por un nop
+C 0x894c a la primera linea
+C 0x8950 y a las otras siete
+L 0x8952 siete_lineas
+C 0x8957 la fila de abajo
+C 0x895b el telon
+D 0x895f 0x8973 teclas Las cinco teclas: su letrero, la mascara y la fila. En la cinta: P, O, A, Q y espacio
+F 0x895f 4
+B 0x8973 --- La opcion R: redefinir
+L 0x8973 redefine
+C 0x8973 calla la musica
+C 0x8976 las cinco teclas
+L 0x897b pide_tecla
+C 0x897d apaga los colores
+C 0x8980 y borra
+C 0x8984 "PULSA LA TECLA"
+C 0x898f "PARA:"
+C 0x899a los colores de cada letrero, en la primera columna
+C 0x89a8 el telon los llevara a las demas
+C 0x89b6 el nombre de la tecla
+C 0x89bb su sitio
+C 0x89be cuantas quedan
+C 0x89bf IZQUIERDA tiene diez letras
+C 0x89c5 las demas, nueve
+L 0x89c6 escribe_nombre
+C 0x89c9 a la pantalla
+C 0x89cc de izquierda a derecha
+C 0x89cf la tecla nueva
+C 0x89d3 su mascara
+C 0x89d5 de numero de fila mas uno a fila
+C 0x89d6 y la fila. No mira si ya esta usada
+C 0x89d9 quedan teclas
+C 0x89db acarreo: se han redefinido
+L 0x89dd lee_teclas Las cinco teclas, un bit cada una
+C 0x89dd cinco
+C 0x89e0 de atras adelante: la ultima es la patada
+L 0x89e3 mira_tecla
+C 0x89e6 su fila
+C 0x89ea a unos todo menos su bit
+C 0x89ee solo si no esta pulsada hay acarreo
+C 0x89f0 al reves
+C 0x89f1 entra por la derecha
+D 0x89f7 0x8a00 resto_de_codigo Un trozo de una rutina de borrar pantalla. No llega nadie
+F 0x89f7 9
+D 0x8a00 0x8a78 d_llama_pequena La llamarada del dragon, 40x24. FALLO: 0x9162 espera detras su mascara, y detras esta el dibujo siguiente
+F 0x8a00 5
+D 0x8a78 0x8b20 d_llama_grande La llamarada de cerca, 56x24. Lo mismo: de mascara le sirven las letras
+F 0x8a78 7
+D 0x8b20 0x8fc0 letras Las 37 letras de 16x16, de la 0x20 (espacio) a la 0x44: 0-5, A-H, K-P, R-V, Y, la calavera, el destello, J, la llave, Q, Z, W
+F 0x8b20 32
+D 0x8fc0 0x9000 letras_estrechas Cuatro de 8x16: I, dos puntos, punto y guion (0x45-0x48)
+F 0x8fc0 16
+B 0x9000 ===== EL BUCLE DEL JUEGO =====
+L 0x9000 v_juega
+L 0x9003 v_da_la_vuelta
+L 0x9006 v_dibuja_heroe
+L 0x9009 v_sigue
+L 0x900c v_anima
+L 0x900f v_anima_dragon
+L 0x9012 v_azar
+L 0x9015 v_hay_sitio
+L 0x9018 v_dibuja
+L 0x901b v_espeja
+L 0x901e v_pinta_sala
+C 0x9000 el bucle
+C 0x9003 le da la vuelta al heroe
+C 0x9006 dibuja al heroe
+C 0x9009 la segunda mitad del bucle, tras el dragon o el mago
+C 0x900c casillas animadas
+C 0x900f solo las del dragon
+C 0x9012 un byte al azar
+C 0x9015 si el heroe esta pegado al borde, no sale enemigo
+C 0x9018 un dibujo con mascara
+C 0x901b un dibujo, del reves
+C 0x901e el fondo
+L 0x9021 bucle Una vuelta: mandos, fondo, enemigo, heroe, pantalla y lo que haya pasado
+C 0x9021 mandos y movimiento
+C 0x9024 el trozo del mapa que se ve
+C 0x9027 el enemigo
+C 0x902a el heroe
+C 0x902d a la pantalla del MSX
+C 0x9030 lo ha tocado algo
+C 0x9034 una vida menos
+C 0x9037 los atributos de la fila 14: el suelo
+C 0x903a la X del heroe
+C 0x903d a columnas
+C 0x9043 la del medio
+C 0x9048 sin color no hay suelo
+C 0x904b se cae
+L 0x904e mira_sitios Los dos sitios donde pasa algo
+C 0x904e la tabla
+L 0x9053 un_sitio
+C 0x9053 la posicion
+C 0x9057 y la rutina
+C 0x905e guarda la rutina
+C 0x905f la posicion en el castillo
+C 0x9066 recupera la rutina
+C 0x9068 es esta
+C 0x9069 y la tabla
+C 0x906c salta a 0x5D94 o a 0x5D97, que vuelven a 0x9009
+L 0x906d otro_sitio
+L 0x9070 sigue
+C 0x9070 lleva la estrella del mago
+C 0x9074 no
+C 0x9077 el destello, uno de cuatro
+C 0x907d el siguiente
+C 0x9080 letras 0x3C a 0x3F
+C 0x9084 en la pagina izquierda del libro
+C 0x908a al VDP
+L 0x908d mira_calavera
+C 0x908d anima las casillas
+C 0x9090 el color de las calaveras
+C 0x9092 hay una debajo del heroe
+C 0x9095 si: la coge
+L 0x909b anima Cambia el bit 0 de las casillas de la lista: por eso van por parejas
+C 0x909b antorchas, fuente, tesoro y mago
+C 0x909e 49 direcciones
+L 0x90a0 anima_casilla
+C 0x90a5 la pareja
+C 0x90aa una vez si y otra no
+C 0x90b2 el dragon va a la mitad de velocidad
+L 0x90b3 anima_dragon
+C 0x90b6 nueve casillas: la cabeza
+L 0x90b8 anima_casilla_dragon
+L 0x90c3 coge_calavera Busca en las columnas que se ven la primera con el color de las calaveras, y la quita
+C 0x90c3 desde el borde izquierdo
+C 0x90c6 cuenta columnas
+L 0x90c8 busca_calavera
+C 0x90ca fin de columna
+C 0x90cf el atributo
+C 0x90d0 el de la calavera
+L 0x90da otra_columna
+C 0x90dc 31 columnas; si no aparece, nada
+L 0x90e4 quita_calavera
+C 0x90e4 negra
+C 0x90e7 y casilla vacia
+C 0x90e9 la cuenta
+C 0x90ef las 20
+C 0x90f4 la calavera
+C 0x90f6 en la pagina izquierda del libro
+C 0x90fe al VDP
+C 0x9101 el mago ya las puede ver
+C 0x9106 las casillas del mago que se animan
+C 0x9109 en la lista
+C 0x910c 16 bytes: siete direcciones y lo que hay detras
+L 0x9114 azar Un byte al azar: el siguiente de la ROM del MSX, de 0x0000 a 0x1FFF
+C 0x9116 por donde va
+C 0x911b no pasa de 0x1FFF
+C 0x9120 aqui cambia 0x5B28, que es ademas lo que se resta al morir (0x6157)
+L 0x9126 dibuja_heroe El dibujo que le toca segun la postura
+C 0x9126 la postura
+C 0x9129 agachado
+C 0x912c 24 lineas, 3 columnas
+C 0x9133 en la cuerda: 32 lineas, 2 columnas
+C 0x9136 sus dibujos
+C 0x913e la patada: 32 lineas, 4 columnas
+C 0x9148 andando, de pie o saltando
+C 0x914b sus nueve dibujos
+L 0x914e dibujo_por_numero
+C 0x914e el numero del dibujo
+C 0x9156 su direccion
+L 0x915a en_su_sitio
+C 0x915a blanco
+C 0x915e X e Y
+B 0x9162 --- El dibujo con mascara: HL dibujo, DE X e Y, B lineas, C columnas, A color. La mascara va detras del dibujo
+L 0x9162 dibuja
+C 0x9162 guarda los datos en 0x922B-0x9231
+C 0x9171 la Y del pie
+C 0x9172 no puede pasar de 128
+C 0x9173 no cabe: no se dibuja
+C 0x9178 cuantas filas de casillas ocupa
+C 0x917f la linea
+C 0x9180 la direccion en la pantalla
+L 0x9185 direccion_de_pixel De C (X) y A (Y) a la direccion en la pantalla del Spectrum, en HL
+C 0x9186 los bits de la Y
+C 0x918d los de la fila
+C 0x918f mezclados
+C 0x9190 la mitad alta
+C 0x9192 y los de la X
+C 0x919a la mitad baja
+C 0x919c el pixel dentro del byte, que aqui no se usa: todo se mueve de 8 en 8
+L 0x91a0 dibuja_ya
+C 0x91a1 el dibujo
+C 0x91a5 columnas
+C 0x91a9 lineas
+L 0x91ae multiplica Columnas por lineas: lo que ocupa el dibujo
+C 0x91b2 detras, la mascara
+C 0x91b4 el dibujo, en el DE de los otros registros
+C 0x91b9 las lineas
+L 0x91bd linea_con_mascara
+L 0x91c2 byte_con_mascara
+C 0x91c2 la mascara
+C 0x91c4 abre el hueco en el fondo
+C 0x91c7 el dibujo
+C 0x91c9 dentro del hueco
+C 0x91d2 era la ultima linea
+C 0x91d7 la linea de abajo
+L 0x91e3 fila_de_abajo
+C 0x91e3 otra fila de casillas
+C 0x91eb la cuenta de 0x888A
+L 0x91fc quedan_lineas
+L 0x9200 colorea_dibujo
+C 0x9201 los atributos
+C 0x9204 las filas que ha ocupado
+C 0x9208 32 columnas
+L 0x920b colorea_fila
+C 0x920f el color
+L 0x9213 colorea_columna
+L 0x921e atributo_de De la direccion del dibujo a la de su atributo
+C 0x921f el tercio
+C 0x9227 0x58, 0x59 o 0x5A
+D 0x922b 0x9235 datos_del_dibujo X e Y; columnas y lineas; color; direccion; filas de casillas; y en 0x9233 los cuadros que quedan de salto, patada o agachado
+F 0x922b 2
+B 0x9235 --- Darse la vuelta: no hay dibujos de los dos lados, se espejan en la memoria
+L 0x9235 da_la_vuelta
+C 0x9238 el otro lado
+C 0x923d los del heroe andando, tres columnas: 240 filas
+C 0x9246 y otras 240. FALLO: hacen falta 512. Las 32 ultimas, la mascara del ultimo dibujo (0x6C60), no se espejan nunca
+C 0x924f de pie
+C 0x9258 la patada, cuatro columnas
+C 0x9261 agachado
+C 0x926a en la cuerda, dos columnas
+L 0x9270 espeja B filas de C bytes desde HL, del reves
+L 0x9277 espeja_fila
+C 0x9278 DE, el primer byte
+C 0x9280 HL, el siguiente al ultimo
+L 0x9282 espeja_pareja
+C 0x9283 el de la izquierda
+C 0x9284 y el de la derecha
+C 0x9285 un cero marca cuando han salido los ocho bits
+L 0x9287 gira_bits
+C 0x9287 a la vez uno por cada punta
+C 0x928f a la izquierda, el derecho del reves
+C 0x9292 era el byte del medio
+C 0x9295 y a la derecha, el izquierdo
+C 0x9296 no queda nada en medio
+L 0x929f otra_fila_espejo
+B 0x92a6 --- El fondo: 32 columnas del mapa
+L 0x92a6 pinta_sala
+C 0x92a6 borra el dibujo
+C 0x92b3 y los atributos
+C 0x92c0 la columna del borde izquierdo
+C 0x92c4 la columna de la pantalla
+L 0x92c6 una_casilla Tres bytes: sitio, atributo y casilla
+C 0x92c8 fin de la columna
+C 0x92ce el tercio
+C 0x92d0 la parte alta de la direccion
+C 0x92d4 la fila dentro del tercio
+C 0x92d6 y la columna
+C 0x92d9 el atributo
+C 0x92db la casilla
+C 0x92e0 ocho bytes por casilla
+C 0x92e5 el primer juego de casillas
+C 0x92e8 el bit 7 del atributo
+C 0x92ec el segundo, en 0x7800
+L 0x92ee casilla_encontrada
+C 0x92ef el atributo, sin ese bit
+C 0x92f3 ocho lineas
+L 0x92f6 linea_de_mapa
+C 0x92fd su atributo
+L 0x9306 columna_siguiente
+C 0x9308 32 columnas
+C 0x930d donde esta el heroe
+C 0x9318 guarda los atributos que tapa: 3 x 4 casillas
+C 0x931b cuatro filas
+L 0x931d fila_tapada
+C 0x931f tres columnas
+C 0x9327 la fila de abajo
+B 0x932f --- El heroe: segun la postura
+L 0x932f mueve_heroe
+C 0x9333 agachado
+C 0x9337 en un salto
+C 0x933b en la cuerda
+C 0x933f dando una patada
+C 0x9342 los mandos
+C 0x9346 patada
+C 0x934b salto
+C 0x9350 agacharse
+C 0x9356 a la derecha
+C 0x935a a la izquierda
+C 0x935d nada pulsado
+C 0x9363 el dibujo de estar de pie
+B 0x9369 --- Andar. El heroe va por el centro y se mueve el castillo; en las puntas de cada sala se mueve el
+L 0x9369 a_la_derecha
+C 0x936d miraba al otro lado: solo se vuelve
+C 0x9370 esta en la punta izquierda de la sala
+C 0x9377 esta en la derecha
+L 0x937e corre_castillo_derecha
+C 0x937e el castillo no pasa de aqui
+C 0x9384 una columna del mapa
+C 0x9387 el enemigo se queda atras
+C 0x938b y los restos del demonio
+C 0x938f 8 pixeles
+C 0x9392 siguen en la pantalla
+L 0x9399 paso
+C 0x9399 el dibujo siguiente
+C 0x939d de 0 a 7
+C 0x93a2 la postura
+C 0x93a5 solo suena si anda
+C 0x93a6 uno de cada cuatro
+C 0x93ab la pisada, muy corta
+L 0x93af vuelve_del_borde_izquierdo
+C 0x93af hasta el centro anda el
+L 0x93be suelta_izquierda
+C 0x93be y desde ahi, el castillo
+L 0x93c5 anda_punta_derecha
+C 0x93c8 la pared
+L 0x93cb ocho_a_la_derecha
+L 0x93d3 entra_punta_derecha
+C 0x93d3 ahora anda el
+L 0x93de a_la_izquierda Lo mismo hacia el otro lado
+C 0x93e2 miraba al otro lado
+C 0x93e5 esta en la punta derecha
+C 0x93ec esta en la izquierda
+L 0x93f3 corre_castillo_izquierda
+C 0x93f3 el castillo no pasa de aqui
+C 0x93f9 una columna del mapa
+C 0x93fc el enemigo
+C 0x9400 y los restos del demonio
+L 0x9411 vuelve_del_borde_derecho
+L 0x9420 suelta_derecha
+L 0x9427 anda_punta_izquierda
+C 0x942a la pared
+L 0x942d ocho_a_la_izquierda
+L 0x9435 entra_punta_izquierda
+B 0x9440 --- El salto: cuatro cuadros subiendo y cuatro bajando
+L 0x9440 salta
+C 0x9440 hacia un lado
+C 0x9442 lo recuerda para todo el salto
+C 0x944c si salta al otro lado, se vuelve
+L 0x9458 salta_a_la_izquierda
+L 0x945c empieza_salto
+C 0x945c la postura
+C 0x9462 los cuadros
+C 0x9465 6 lineas por cuadro: salta 24
+C 0x9467 ha bebido de la fuente
+C 0x946e entonces 9: salta 36
+L 0x9470 pon_altura
+C 0x9471 al sub de 0x94C6
+C 0x9474 y al add de 0x94DF
+L 0x9477 sigue_salto
+C 0x9477 un cuadro mas
+C 0x947e los cuatro primeros sube
+C 0x9483 el color de las cuerdas
+C 0x9485 hay una detras
+C 0x9488 no
+C 0x948b que casilla de las doce es
+C 0x9492 se agarra: la postura
+C 0x9498 el primer dibujo
+C 0x949b hacia donde mira
+C 0x94a2 y segun la casilla, lo coloca para que las manos caigan en la cuerda
+L 0x94a9 mira_izquierda_2
+C 0x94ac dos columnas
+L 0x94b5 mira_derecha
+C 0x94ba una columna
+C 0x94c0 o se vuelve
+L 0x94c3 sube_en_salto
+C 0x94c6 el 4 lo cambia 0x9471 por 6 o 9
+C 0x94cb a un lado, o en el sitio
+L 0x94d0 mueve_en_salto
+L 0x94d7 baja_en_salto
+C 0x94d7 acabo a los nueve
+C 0x94df el 4 lo cambia 0x9474
+L 0x94e4 y_a_un_lado
+L 0x94ec acaba_salto
+C 0x94ec de pie
+C 0x94f0 en el suelo
+B 0x94f7 --- Agacharse
+L 0x94f7 se_agacha
+C 0x94f7 seis cuadros
+C 0x94fc la postura
+C 0x9501 8 lineas mas abajo, que es mas bajo
+L 0x9506 sigue_agachado
+C 0x9506 ya ha bebido
+C 0x950d la posicion en el castillo
+C 0x9510 0x40: la punta de la segunda sala
+C 0x9517 no
+C 0x951e pegado a la pared, donde esta la fuente
+C 0x9523 bebe: los saltos seran mas altos (0x9467)
+C 0x9528 un ruido
+L 0x952d gasta_agachado
+C 0x9534 quedan cuadros
+C 0x9535 de pie
+B 0x953f --- La patada
+L 0x953f da_patada
+C 0x953f cuatro cuadros
+C 0x9544 la postura: 8
+C 0x954c a la derecha, el pie sale solo
+C 0x954f a la izquierda, el dibujo empieza una columna antes
+C 0x9557 donde esta la entrada del castillo
+C 0x955a la posicion 6
+C 0x9562 no
+C 0x9564 con la llave
+C 0x956a y mirando a la izquierda, a la puerta
+C 0x956e el final del juego
+L 0x9571 sigue_patada
+C 0x9578 quedan cuadros
+C 0x9579 de pie
+C 0x9581 mirando a la derecha, ya esta
+C 0x9582 a la izquierda, devuelve la columna
+B 0x958b --- En la cuerda
+L 0x958b en_la_cuerda
+C 0x958b los mandos
+C 0x958e abajo
+C 0x9593 arriba
+C 0x9598 a la derecha
+C 0x959c a la izquierda
+L 0x95a1 sube_cuerda
+C 0x95a1 3 lineas
+C 0x95a6 se ha salido por arriba
+L 0x95a9 trepa
+C 0x95af cuatro dibujos
+L 0x95b6 baja_cuerda
+C 0x95bb el suelo
+L 0x95c0 deja_la_cuerda
+C 0x95c0 cae agachado
+C 0x95c5 dos cuadros
+C 0x95cf la caida
+L 0x95d4 final_de_la_cuerda
+C 0x95d4 la mitad de abajo
+C 0x95db la cuerda que no llega al suelo, en 0x60
+C 0x95e5 las otras si
+C 0x95e7 cae: 9 lineas por cuadro
+C 0x95ec como en la segunda mitad de un salto
+C 0x95f6 sin moverse a los lados
+L 0x95fb sube_de_planta
+C 0x95fc sin enemigo
+C 0x95ff ni restos
+C 0x9602 y se acaba el efecto de la fuente
+C 0x9605 hacia donde mira
+C 0x960c salvo la cuerda de la fuente, que va aparte
+C 0x960f las seis salidas, segun la posicion
+C 0x9615 no esta en la tabla
+C 0x961a la columna del mapa en la planta de arriba
+C 0x961d cada planta son 192 columnas
+C 0x9627 lo aparta del hueco
+C 0x962d en el suelo
+L 0x9630 sube_mirando_izquierda
+C 0x9633 las salidas mirando a la izquierda, una columna mas alla
+C 0x964b lo aparta por el otro lado
+L 0x9657 sube_a_la_del_dragon La cuerda corta: sale en la sala del dragon, que empieza en 0x120
+C 0x965a la posicion 0x60
+C 0x9662 otra cuerda
+C 0x9663 no vuelve a 0x95FB
+C 0x9664 la columna 0x120 del mapa
+C 0x9670 ya no esta en una punta
+C 0x9674 en el centro
+C 0x9680 a la derecha del hueco
+L 0x968c sale_izquierda_dragon
+L 0x9695 busca_en_tabla Seis parejas posicion, columna del mapa. HL la columna; 0x5B26 distinto de 0 si no esta
+C 0x9699 seis
+L 0x969b una_pareja
+C 0x969f la posicion en el castillo
+C 0x96a9 es esta
+C 0x96b0 no esta
+L 0x96b4 encontrada
+L 0x96b9 suelta_por_la_izquierda En la cuerda, los lados solo sirven para cambiar de lado
+C 0x96bd ya mira a la derecha: nada
+C 0x96be el primer dibujo
+C 0x96c2 una columna
+C 0x96c5 y se vuelve
+L 0x96cb suelta_por_la_derecha
+C 0x96cf ya mira a la izquierda
+L 0x96dc hay_color Z si alguna de las casillas que tapa el heroe tiene el color A
+C 0x96dc lo que guardo 0x9318
+C 0x96df 15, tres mas de las que se guardan
+L 0x96e1 mira_color
+L 0x96e8 mira_tope_derecho Z si la sala acaba en esta posicion
+C 0x96e8 las ocho posiciones donde acaba una sala
+L 0x96ee mira_tope_izquierdo
+C 0x96ee donde empieza
+L 0x96f2 mira_topes
+L 0x96f7 un_tope
+B 0x970d --- El mapa es una lista de columnas de largo distinto, acabadas en 0xFF: hay que recorrerlas
+L 0x970d columna_a_la_derecha
+C 0x970d la posicion
+L 0x9717 busca_fin
+C 0x9718 hasta el fin de la columna
+C 0x971d tres bytes por casilla
+L 0x9723 empieza_columna
+L 0x9728 columna_a_la_izquierda
+C 0x9728 la posicion
+C 0x9732 el fin de la columna anterior
+L 0x9734 busca_principio
+C 0x9735 y hacia atras hasta el de la otra
+L 0x9740 empieza_columna_2
+L 0x9745 hay_sitio No deja salir un enemigo pegado al heroe
+C 0x974b el heroe en la parte izquierda
+C 0x9750 y el enemigo sale por la derecha: bien
+L 0x9752 no_sale
+C 0x9752 sin enemigo
+C 0x9756 no vuelve a quien llamo, sino al bucle
+L 0x9758 mira_la_derecha
+C 0x9758 el heroe en la parte derecha
+C 0x975d y el enemigo sale por la izquierda: bien
+B 0x9760 --- Los huecos del suelo: cae a la cuerda de la planta de abajo
+L 0x9760 cae_por_hueco
+C 0x9760 solo de pie: en un salto pasa por encima
+C 0x9764 nada
+C 0x9767 lo dibuja
+C 0x976e el primer dibujo de la cuerda
+C 0x9771 sin restos
+C 0x9774 ni enemigo
+C 0x977a mirando a la izquierda
+C 0x9781 el hueco de la sala del dragon va aparte
+C 0x9784 de 0x120 a 0x122
+L 0x9789 mira_hueco_dragon
+L 0x9796 busca_hueco
+C 0x9796 las seis posiciones desde las que se cae
+C 0x979c esta
+C 0x97a3 no: lo corre una columna y vuelve a mirar
+L 0x97a9 baja_de_planta
+C 0x97aa a la derecha
+C 0x97ad y una columna alla
+C 0x97b1 la columna del mapa en la planta de abajo
+C 0x97b7 192 columnas menos
+C 0x97c0 estaba en la punta derecha
+C 0x97c7 si ha caido en la posicion 0xA0
+C 0x97d2 la X que deja las manos en la cuerda
+L 0x97d7 otra_x
+L 0x97d9 pon_x
+L 0x97dc a_la_cuerda
+C 0x97dd arriba del todo
+C 0x97e0 agarrado
+C 0x97e5 y sigue el bucle
+L 0x97e8 baja_de_la_del_dragon
+C 0x97e8 la columna 0x60 del mapa
+C 0x97f4 en la punta derecha de la segunda sala
+C 0x97fe mirando a la derecha
+C 0x9801 y no en la izquierda
+D 0x9808 0x9857 relleno_5 Un ret y bytes 0x00 y 0xFF: relleno
+F 0x9808 16
+B 0x9857 --- Un arranque que no usa nadie: pone en la pagina 1 la misma ranura que en la 2 y llama a 0x84D0
+L 0x9857 arranque_viejo
+C 0x9857 las ranuras de ahora, para volver
+C 0x9858 quita la de la pagina 1
+C 0x985b la de la pagina 2
+C 0x985e a la 1
+C 0x9860 las cambia
+C 0x9863 el juego
+C 0x9867 las de antes
+D 0x986c 0x986d relleno_6 Relleno
+F 0x986c 1
+D 0x986d 0x98ed colores De atributo del Spectrum (0-127) a color del MSX: tinta en los cuatro bits altos. La misma tabla de la pantalla de carga
+F 0x986d 16
+D 0x98ed 0x98ee relleno_7 Relleno
+F 0x98ed 1
+D 0x98ee 0x9900 dibujos_del_heroe Los nueve dibujos: ocho andando y el de pie
+F 0x98ee w1
+D 0x9900 0x990f tapadas Los atributos que tapa el heroe, 3 x 4. Las tres ultimas no se escriben nunca
+F 0x9900 3
+D 0x990f 0x991f topes_derechos Donde acaba cada sala: la posicion a partir de la que anda el heroe y no el castillo
+F 0x990f w1
+D 0x991f 0x992f topes_izquierdos Donde empieza cada sala
+F 0x991f w1
+D 0x992f 0x9937 dibujos_de_cuerda Los cuatro dibujos de trepar: el segundo se repite
+F 0x992f w1
+D 0x9937 0x993f sitios Posicion y rutina: el dragon en 0x140 y el mago en 0x2E0
+F 0x9937 w2
+D 0x993f 0x9961 animadas_1 Casillas que se animan: la fuente, el dragon y el mago
+F 0x993f w1
+D 0x9961 0x9971 animadas_mago Aqui entran las del mago con la estrella (0x9106)
+F 0x9961 w1
+D 0x9971 0x99a1 animadas_2 Las llamas de lamparas y candelabros
+F 0x9971 w1
+D 0x99a1 0x99b3 animadas_dragon La cabeza del dragon
+F 0x99a1 w1
+D 0x99b3 0x99cb subidas_derecha Subir por una cuerda mirando a la derecha: posicion y columna del mapa en la planta de arriba
+F 0x99b3 w2
+D 0x99cb 0x99e3 subidas_izquierda Lo mismo mirando a la izquierda
+F 0x99cb w2
+D 0x99e3 0x99fb bajadas Caer por un hueco: posicion y columna del mapa en la planta de abajo
+F 0x99e3 w2
+D 0x99fb 0x9a09 casillas_del_mago Las siete casillas del mago que se animan con las 20 calaveras
+F 0x99fb w1
+D 0x9a09 0x9a0a relleno_8 Relleno. 0x910F lo copia tambien
+F 0x9a09 1
+D 0x9a0a 0x9a11 lados De que lado salio la ultima vez cada tipo de enemigo; cambia en cada salida
+F 0x9a0a 1
+D 0x9a11 0x9a1b l_esqueleto Cuatro dibujos andando y el de desaparecer
+F 0x9a11 w1
+D 0x9a1b 0x9a25 l_demonio Dos dibujos y los tres de encogerse
+F 0x9a1b w1
+D 0x9a25 0x9a37 l_pajaro Ocho pasos de aleteo con cinco dibujos, y el de desaparecer
+F 0x9a25 w1
+D 0x9a37 0x9a41 l_hacha Cuatro giros y el de desaparecer
+F 0x9a37 w1
+D 0x9a41 0x9a4b l_rueda Cuatro giros y el de desaparecer
+F 0x9a41 w1
+D 0x9a4b 0x9a61 l_puerta Los once pasos de la puerta al caer
+F 0x9a4b w1
+D 0x9a61 0x9a70 resto_de_fuente Un trozo del texto del programa, tal como lo escribia el ensamblador: "070", fin de linea, y "LD", tabulador, "(232"
+F 0x9a61 15
+D 0x9a70 0x9ab0 d_rueda_se_va La rueda al desaparecer, 16x16
+F 0x9a70 2
+D 0x9ab0 0x9af0 d_hacha_se_va El hacha
+F 0x9ab0 2
+D 0x9af0 0x9b80 d_pajaro_se_va El pajaro
+F 0x9af0 3
+D 0x9b80 0x9c40 d_esqueleto_se_va El esqueleto
+F 0x9b80 3
+D 0x9c40 0x9dc0 d_heroe_cuerda El heroe trepando, tres dibujos de 16x32
+F 0x9c40 2
+D 0x9dc0 0xa090 d_pajaro El pajaro, cinco dibujos de 24x24
+F 0x9dc0 3
+D 0xa090 0xa3b0 d_demonio El demonio, dos dibujos de 40x40
+F 0xa090 5
+D 0xa3b0 0xa860 d_demonio_se_encoge El demonio al morir, tres dibujos de 40x40
+F 0xa3b0 5
+D 0xa860 0xa870 d_resto Lo que queda de el, 8x8
+F 0xa860 1
+D 0xa870 0xab70 d_esqueleto El esqueleto, cuatro dibujos de 24x32
+F 0xa870 3
+D 0xab70 0xac70 d_hacha El hacha, cuatro dibujos de 16x16
+F 0xab70 2
+D 0xac70 0xad70 d_rueda La rueda, cuatro dibujos de 16x16
+F 0xac70 2
+D 0xad70 0xafb0 d_puerta La hoja de la puerta, tres dibujos de 32x48 sin mascara
+F 0xad70 4
+B 0xafb0 ===== EL MAPA DEL CASTILLO =====
+B 0xafb0 768 columnas de casillas, 192 por planta, de abajo arriba. Cada casilla son tres bytes: sitio (bits 7-5 la fila,
+B 0xafb0 bit 3 el tercio), atributo y numero de casilla; con el bit 7 del atributo, del segundo juego (0x7800). Cada columna
+B 0xafb0 acaba en 0xFF. Subir una planta es sumar 192 a la posicion; bajarla, restarlos (0x9620, 0x97B7).
+D 0xafb0 0xb413 mapa_sala_1 Planta baja, sala 1: la entrada. Columnas 0x000-0x03F, una por linea
+F 0xafb0 49,49,49,10,10,10,31,31,10,10,10,19,19,10,10,10,10,22,22,22,10,10,10,7,46,7,10,10,10,10,10,10,10,10,16,16,16,28,28,22,19,19,10,10,10,10,10,10,10,10,10,16,22,22,16,10,13,10,10,10,10,49,49,49
+D 0xb413 0xba17 mapa_sala_2 Planta baja, sala 2: la fuente. Columnas 0x040-0x07F, una por linea
+F 0xb413 46,31,31,25,22,28,22,22,22,22,46,10,10,10,7,46,7,10,46,22,22,34,34,46,31,31,31,37,46,28,28,28,28,34,25,22,34,28,28,28,16,34,10,25,25,22,10,7,46,7,10,10,10,10,10,10,34,16,16,16,22,34,16,16
+D 0xba17 0xbecb mapa_sala_3 Planta baja, sala 3. Columnas 0x080-0x0BF, una por linea
+F 0xba17 49,49,49,10,10,22,25,22,10,10,10,10,10,10,19,19,10,10,10,10,10,31,31,10,10,10,10,25,25,25,10,10,10,10,10,22,19,25,19,22,10,16,16,19,16,16,10,10,25,28,28,25,10,10,10,7,46,7,10,10,10,49,49,49
+D 0xbecb 0xc507 mapa_sala_4 Primera planta, sala 4. Columnas 0x0C0-0x11F, una por linea
+F 0xbecb 49,49,49,10,13,10,10,10,16,22,22,16,16,16,16,16,16,19,19,10,10,10,10,4,4,4,19,19,10,10,10,10,10,10,10,10,10,10,31,31,10,16,16,10,10,10,22,25,28,22,10,10,10,25,25,10,16,16,16,16,16,10,19,28,19,10,10,10,22,22,22,10,10,7,46,7,10,10,4,4,13,19,10,10,10,10,10,31,31,10,10,10,10,49,49,49
+D 0xc507 0xca09 mapa_sala_5 Primera planta, sala 5: el tesoro y el dragon. Columnas 0x120-0x15F, una por linea
+F 0xc507 49,49,49,16,16,16,16,16,16,16,16,13,25,19,10,4,4,4,10,10,10,10,10,10,22,19,25,19,22,10,10,10,19,19,10,10,49,49,49,10,10,10,13,10,19,19,10,10,10,10,10,10,10,19,37,43,43,40,34,40,40,34,19,16
+D 0xca09 0xcc93 mapa_sala_6 Primera planta, sala 6: una sola pantalla. Columnas 0x160-0x17F, una por linea
+F 0xca09 49,49,49,10,10,10,13,10,10,19,19,10,10,10,10,10,25,25,25,10,7,46,7,4,13,13,10,10,10,49,49,49
+D 0xcc93 0xd971 mapa_sala_7 Segunda planta, sala 7. Columnas 0x180-0x23F, una por linea
+F 0xcc93 49,49,49,13,22,22,22,10,10,10,19,19,10,10,10,10,10,10,25,25,25,10,10,10,16,16,16,16,16,10,10,10,10,10,10,10,10,16,22,22,16,10,10,10,10,22,25,25,25,10,10,10,10,10,16,22,22,16,10,10,10,19,19,10,10,10,10,22,19,25,19,22,10,4,4,4,10,10,49,49,10,10,10,10,13,10,28,28,28,10,10,10,10,10,10,10,10,10,31,31,10,10,49,49,49,10,10,10,10,10,25,28,28,25,10,19,19,10,13,49,49,49,10,10,28,28,28,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,49,49,49,10,10,10,10,10,10,13,10,10,10,10,10,10,10,10,16,22,22,16,10,10,10,10,19,31,19,25,19,22,10,10,10,10,10,10,4,13,13,16,16,19,16,16,16,49,49,49
+D 0xd971 0xe43c mapa_sala_8 Tercera planta, sala 8: el mago. Columnas 0x240-0x2FF, una por linea
+F 0xd971 49,49,49,10,10,10,19,19,10,10,16,22,22,16,10,10,10,10,10,10,10,31,31,10,10,10,10,10,10,10,10,10,10,10,10,13,19,19,10,10,10,10,10,10,10,49,49,10,10,10,10,10,10,10,10,10,19,19,10,10,10,10,10,10,16,16,16,16,16,10,10,10,10,10,10,25,25,25,10,10,10,10,10,10,10,10,10,22,25,22,10,10,10,22,19,25,19,22,10,10,10,10,10,19,19,10,10,10,10,10,10,10,10,22,25,25,22,10,10,10,10,10,10,10,10,10,10,19,19,10,10,16,16,19,16,16,10,10,10,10,10,10,10,4,10,16,22,16,10,10,10,10,10,10,10,49,49,10,10,10,10,10,10,10,10,10,10,10,10,10,19,19,10,10,10,10,10,13,10,10,10,10,10,10,10,10,16,28,25,31,31,31
+D 0xe43c 0xe43e fin_del_mapa Relleno
+F 0xe43c 2
+B 0xe43e ===== LA MUSICA =====
+B 0xe43e Tres voces por el gancho de interrupcion H.TIMI. Solo suena en el menu y en el final: durante la partida, 0xEB04 la
+B 0xe43e desconecta. Cada nota son tres bytes: dos de periodo del PSG y la duracion, en pasos de dos interrupciones.
+L 0xe43e musica
+C 0xe43e por encima de las variables
+D 0xe440 0xe446 punteros_de_voz Por donde va cada voz
+F 0xe440 w1
+D 0xe446 0xe449 lo_que_falta Lo que le queda a la nota de cada voz
+F 0xe446 1
+D 0xe449 0xe44c volumenes El volumen de cada voz
+F 0xe449 1
+D 0xe44c 0xe44d sube_o_baja Hacia donde va el volumen: 0 sube, 1 baja
+F 0xe44c 1
+D 0xe44d 0xe44e divisor Un paso cada dos interrupciones
+F 0xe44d 1
+L 0xe44e empieza_musica
+C 0xe44e la primera voz
+C 0xe454 la segunda
+C 0xe45a la tercera
+C 0xe460 que lean su nota ya
+C 0xe46b el PSG, a cero
+C 0xe46e la rutina de cada interrupcion
+C 0xe472 en el gancho H.TIMI
+C 0xe479 el codigo de jp
+L 0xe47f mira_volumen Una tecla sube y baja el volumen de la musica
+C 0xe47f aqui falta la fila: 00 04 es lo que queda de un ld a,4 (3E 04) si el 3E se pone a cero. Asi es un nop y un inc b
+C 0xe481 lee la fila de A, que al llegar vale 2 (0xE4CB)
+C 0xe484 el bit 2: en la fila 2, la coma del teclado internacional; en la fila 4 seria la M
+C 0xe486 no esta pulsada
+C 0xe48b hacia donde va
+C 0xe491 uno mas
+C 0xe492 15 es el tope
+L 0xe4a1 ahora_baja
+L 0xe4a8 baja_volumen
+L 0xe4b9 ahora_sube
+L 0xe4be volumen_visto
+L 0xe4bf paso_de_musica El gancho: 50 o 60 veces por segundo
+C 0xe4c4 una interrupcion si y otra no
+L 0xe4cb toca
+C 0xe4cb otras dos
+C 0xe4d0 la tecla del volumen
+C 0xe4d3 la primera voz
+C 0xe4db la nota sigue
+C 0xe4dd cierra el tono mientras cambia
+C 0xe4ea la nota
+C 0xe4ee la mitad baja del periodo
+C 0xe4f6 la mitad alta
+C 0xe4f9 0xFF: fin de la cancion
+C 0xe4fd vuelve a empezar, las tres voces a la vez
+L 0xe502 voz_1
+C 0xe508 la duracion
+C 0xe50e el volumen
+C 0xe517 abre el tono
+C 0xe524 la nota siguiente
+L 0xe52e voz_2 Lo mismo, sin mirar el final: la primera manda
+C 0xe535 la nota sigue
+C 0xe538 cierra el tono
+C 0xe545 la nota
+C 0xe549 el periodo
+C 0xe559 el volumen
+C 0xe562 abre el tono
+C 0xe56f la duracion
+C 0xe575 la nota siguiente
+L 0xe57f voz_3
+C 0xe586 la nota sigue
+C 0xe589 cierra el tono
+C 0xe596 la nota
+C 0xe5aa la duracion
+C 0xe5b0 el volumen
+C 0xe5b9 abre el tono
+C 0xe5c6 la nota siguiente
+L 0xe5d0 musica_fin
+B 0xe5d2 --- Otro reproductor, de una sola voz. Solo se llama a si mismo, y donde busca la cancion (0xD400) ahora hay mapa
+L 0xe5d2 otra_musica
+C 0xe5d2 la cancion, que ya no esta
+C 0xe5dd su propio gancho
+L 0xe5ee paso_de_otra_musica
+C 0xe5f6 una interrupcion si y otra no
+C 0xe5fd el volumen
+C 0xe608 la nota sigue
+C 0xe617 la nota
+C 0xe626 el final
+C 0xe62a vuelve a empezar
+L 0xe62f otra_voz
+C 0xe635 la duracion
+C 0xe63b el volumen
+C 0xe651 la nota siguiente
+L 0xe65b otra_musica_fin
+D 0xe65d 0xe809 m_voz_1 La primera voz: 142 notas, y 0xFFFF
+F 0xe65d 3
+D 0xe809 0xe908 m_voz_2 La segunda voz: 85 notas. FALLO: suman 984 pasos y no 1.152, y la ultima lleva duracion 0, que son 256: se queda puesta los 168 que faltan
+F 0xe809 3
+D 0xe908 0xe937 m_vacio Ceros donde faltan las ultimas notas de la segunda voz
+F 0xe908 16
+D 0xe937 0xe9fa m_voz_3 La tercera voz: 65 notas
+F 0xe937 3
+D 0xe9fa 0xe9fd relleno_10 Relleno
+F 0xe9fa 1
+D 0xe9fd 0xea3d columna_del_marcador En la cinta, restos de un mapa mas viejo. 0x850F guarda aqui la primera columna del marcador
+F 0xe9fd 32
+B 0xea3d ===== LAS RUTINAS DEL MSX: PANTALLA Y SONIDO =====
+L 0xea3d v2_vuelca
+L 0xea40 v2_marcador
+L 0xea43 v2_icono
+L 0xea46 v2_vuelca_abajo
+L 0xea49 v2_borra
+L 0xea4c v2_ruido
+L 0xea4f v2_tono
+L 0xea52 v2_silencio
+L 0xea55 v2_calla_musica
+L 0xea58 v2_prepara_musica
+C 0xea3d los dos tercios de arriba
+C 0xea40 el marcador
+C 0xea43 el icono del libro
+C 0xea46 la pantalla, al tercio de abajo
+C 0xea49 borra
+C 0xea4c un ruido
+C 0xea4f un tono
+C 0xea52 calla la voz B
+C 0xea55 apaga la musica. La llaman en 0xEA54: un ex de,hl de mas, que no estorba
+C 0xea58 prepara la musica. La llaman en 0xEA56, dentro del salto de antes: inc b, ex de,hl y aqui
+L 0xea5b vuelca La pantalla en RAM a la del MSX, dos tercios
+C 0xea5b el dibujo del tercio de arriba
+C 0xea61 y sus atributos
+C 0xea6a el del medio
+L 0xea7a ruido B marca lo que dura, y el volumen baja con el
+C 0xea7a el mezclador
+C 0xea80 ruido en la voz B
+C 0xea88 a todo volumen
+C 0xea8f el grano del ruido
+L 0xea96 baja_ruido
+L 0xea98 espera_ruido
+C 0xea9b lo que queda
+C 0xea9c entre 16
+C 0xeaa4 es el volumen
+C 0xeaab el mezclador de antes
+L 0xeab3 vuelca_marcador
+C 0xeab3 la primera columna del marcador
+C 0xeab6 la que se guardo al arrancar
+L 0xeabb repon_columna
+C 0xeac6 el tercio de abajo
+L 0xead6 vuelca_icono Solo dos casillas de ancho y dos de alto: el icono del libro
+C 0xead6 su sitio en el VDP
+C 0xeadc y en la RAM
+C 0xeadf dos casillas
+C 0xeae4 las dos de debajo
+L 0xeaf3 prepara_musica
+C 0xeaf3 volumen 6 en las tres voces
+C 0xeafe que empiece ya
+L 0xeb04 calla_musica
+C 0xeb05 la fila 0 del teclado
+C 0xeb09 la tecla 0
+C 0xeb0b TRUCO: si esta pulsada queda un 0, y al morir se restan cero vidas (0x6154)
+C 0xeb0e un ret en el gancho H.TIMI
+C 0xeb13 y las voces, cerradas
+L 0xeb1c tono HL, el periodo, a la voz B
+C 0xeb1c abre el tono B
+C 0xeb29 el periodo
+C 0xeb35 a todo volumen
+L 0xeb3d silencio Cierra el tono B
+L 0xeb4b vuelca_abajo Los creditos del menu: la pantalla en RAM, al tercio de abajo del VDP, y la borra
+C 0xeb57 el tercio de abajo
+C 0xeb5d de negro
+L 0xeb5e borra Los dos tercios de arriba; el color, en A
+D 0xeb77 0xeb79 origen_dibujo De donde sale el dibujo
+F 0xeb77 w1
+D 0xeb79 0xeb7b origen_colores De donde salen los atributos
+F 0xeb79 w1
+B 0xeb7b --- El volcado de un tercio. Es la rutina de la pantalla de carga (0x9ECD), algo retocada
+L 0xeb7b vuelca_tercio
+C 0xeb7f la pantalla en RAM empieza en 0x4000
+C 0xeb82 lo que queda es la direccion en el VDP
+L 0xeb84 vuelca_en_hl
+C 0xeb84 sin uso
+C 0xeb87 ocho filas
+L 0xeb89 vuelca_fila
+C 0xeb8c que la interrupcion no toque el VDP a medias
+C 0xeb8d la direccion
+C 0xeb90 bit 6: para escribir
+C 0xeb94 la misma fila en la tabla de colores
+C 0xeb97 al ld hl,nn de 0xEBC8
+C 0xeb9a la fila de la pantalla
+C 0xeb9d 32 casillas
+L 0xeba4 vuelca_casillas B casillas desde HL, linea a linea
+L 0xeba8 vuelca_linea
+C 0xeba9 la linea de abajo esta 256 bytes mas alla
+L 0xebb4 sigue_fila
+C 0xebb4 los colores
+C 0xebba 32 casillas mas
+C 0xebc2 y 256 bytes mas en el VDP
+L 0xebc8 vuelca_colores
+C 0xebc8 el 0 lo cambia 0xEB97
+C 0xebd2 los atributos
+C 0xebd7 la tabla de atributo a color
+L 0xebdb un_color
+C 0xebdc al indice de la instruccion siguiente
+C 0xebdf su color
+C 0xebe3 el mismo en las ocho lineas
+L 0xebe5 ocho_iguales
+C 0xebee por donde sigue la fila siguiente
+D 0xebf2 0xec1b resto_de_rutinas Trozos de una version anterior de estas rutinas
+F 0xebf2 16
+D 0xec1b 0xecf0 resto_de_mapa Trozos de un mapa mas viejo, algunas variables y ceros
+F 0xec1b 16
+C 0x5dc3 lo que falta para llegar a esa sala
+C 0x5dcd lo que se ha pasado de ella
+C 0x5ddb la posicion en el castillo
+C 0x5de4 pasado de ahi, nada
+C 0x5dec uno de cada cuatro numeros, perdido
+C 0x5df0 lo guarda en 0x5B0C
+C 0x5df7 una casilla de la tabla por tipo
+C 0x5dff el lado, a salvo en A'
+C 0x5e09 y a preparar cada uno
+C 0x5e3f distinto de 0: esta cayendo
+C 0x5e51 mas el paso
+C 0x5e52 la columna nueva
+C 0x5e55 se la guarda en A'
+C 0x5e6e la columna otra vez
+C 0x5e77 libre para otro
+C 0x5e7b empezo en 60
+C 0x5e86 ya no cuenta como enemigo
+C 0x5e8c detras del ultimo de la vuelta
+C 0x5e92 el de ahora
+C 0x5e95 mas uno
+C 0x5e9e vuelta a empezar
+C 0x5ea1 y lo recuerda
+C 0x5ea4 la lista que puso 0x5E1E
+C 0x5eab la entrada de la lista
+C 0x5ece 0: de pie
+C 0x5ed2 el bit 0 es agachado
+C 0x5edb el bit 1 es el salto
+C 0x5edf el bit 2 es la cuerda
+C 0x5eea se salta la columna de la izquierda
+C 0x5eed y solo cuenta una
+C 0x5ef8 cada srl parte la X por dos
+C 0x5efe B: el pie del heroe
+C 0x5f04 la Y del enemigo
+C 0x5f08 D: su pie
+C 0x5f0a contra la cabeza del heroe
+C 0x5f0e C: la derecha del heroe
+C 0x5f0f la columna del enemigo
+C 0x5f18 E: su derecha
+C 0x5f29 la marca de muerto
+C 0x5f2f la postura
+C 0x5f34 si no pega, muere el
+C 0x5f3e tienen que ir uno contra otro
+C 0x5f44 el sonido de 0x84E2
+C 0x5f4a la postura
+C 0x5f4f si no pega, muere el
+C 0x5f59 tienen que ir uno contra otro
+C 0x5f60 el tono, en la palabra prestada
+C 0x5f6d cuantos lleva
+C 0x5f6e dos bytes por dibujo
+C 0x5f75 la direccion del dibujo
+C 0x5f89 encima del fondo
+C 0x5f98 sube el periodo: baja el tono
+C 0x5f99 para la vuelta siguiente
+C 0x5fa8 hay resto
+C 0x5fbd el suelo de la sala
+C 0x5fc9 nada que dibujar
+C 0x5fd2 el montoncito
+C 0x5fd7 y vuelve desde alli
+C 0x5fdf el 5 es la rueda
+C 0x5fe1 los demas desaparecen
+C 0x5fe4 la Y de la rueda
+C 0x5fe9 aun se la ve
+C 0x5ff2 baja
+C 0x5ffe se sigue dibujando
+C 0x6004 el tipo
+C 0x6007 el 5 es la rueda
+C 0x6009 los demas vuelan o no miran
+C 0x6013 el atributo de debajo
+C 0x6014 0 es negro: hueco
+C 0x6019 el segundo cuadro de los dos que ocupa
+C 0x601b pisa con la mitad
+C 0x601d la marca que mira 0x5E3C
+C 0x6028 240 filas de tres columnas
+C 0x6039 el color
+C 0x603e lo comun
+C 0x6044 200 filas de cinco columnas
+C 0x604a sigue donde lo dejo
+C 0x6050 cinco dibujos con su mascara: 400 filas
+C 0x605e el color
+C 0x6061 el ultimo es el 1
+C 0x6063 lo comun
+C 0x6069 256 filas de tres columnas
+C 0x6072 64 filas
+C 0x6075 los espeja
+C 0x607e 32 lineas, 3 columnas
+C 0x6083 el color
+C 0x6086 el ultimo es el 3
+C 0x6088 lo comun
+C 0x608e 128 filas de dos columnas
+C 0x6094 sus dibujos
+C 0x609f el color
+C 0x60a2 el ultimo es el 3
+C 0x60a7 sus dibujos
+C 0x60ad 16 x 16
+C 0x60b2 el color
+C 0x60b5 el ultimo es el 3
+C 0x60bb guarda la cuenta, el texto y el sitio
+C 0x60c0 a las estrechas
+C 0x60ce su dibujo
+C 0x60d1 el sitio sigue en la pila
+C 0x60d6 en la pantalla en RAM
+C 0x60e7 la siguiente
+C 0x60f0 a DE
+C 0x60f6 su dibujo
+C 0x60fd en la pantalla en RAM
+C 0x6108 la parte alta de la direccion
+C 0x611d se copia a si mismo
+C 0x6123 rojo
+C 0x612d catorce letras
+C 0x612f la escribe
+C 0x6157 cinco vidas en el libro son seis intentos
+C 0x6158 las que quedan
+C 0x6162 la escribe
+C 0x617c cualquiera de las dos
+C 0x6181 la X
+C 0x618f los datos del heroe, seguidos
+C 0x6195 por si es la de la llave
+C 0x61a2 la Y del suelo
+C 0x61a5 de pie
+C 0x61c5 la X, 0x88; la Y, 0x50
+C 0x61ca con la mascara que no es
+C 0x61d7 a la pantalla
+C 0x61e2 el fondo limpio
+C 0x61e5 el heroe
+C 0x61ee la X, 0x78: ya le toca
+C 0x61f3 encima del heroe
+C 0x6203 a la pantalla
+C 0x622d los pasos que lleva
+C 0x6236 el dibujo siguiente
+C 0x6240 la dibuja
+C 0x6252 0x5B1E
+C 0x6257 0x5B23
+C 0x6261 un espacio
+C 0x6264 el marcador entero
+C 0x626c en otro sitio no pasa nada
+C 0x6273 solo una vez
+C 0x6278 el dibujo
+C 0x62a6 0x5B20
+C 0x62b0 la llave del libro
+C 0x62bf una linea
+C 0x62cb verde
+C 0x62db cuantas columnas
+C 0x62e2 la mitad baja: la columna
+C 0x62eb negro
+C 0x62fc aun puede andar
+C 0x6301 lo devuelve
+C 0x6313 por donde va la estrella
+C 0x6331 para el paso siguiente
+C 0x6341 la dibuja
+C 0x6356 0x5B22, a cero
+C 0x635b 0x5B1E: 0x9070 la hara brillar en el libro
+C 0x6364 cuenta en BC
+C 0x6366 hasta cero
+C 0x6376 delante de la puerta
+C 0x637c a la pantalla
+C 0x6384 un momento
+C 0x638c la X
+C 0x6390 la postura
+C 0x6394 el dibujo de pie
+C 0x63a2 la X nueva
+C 0x63a7 la Y nueva
+C 0x63ad la Y
+C 0x63b5 en la palabra prestada
+C 0x63bd solo el fondo: el heroe lo pone 0x63DF
+C 0x63c5 la Y nueva
+C 0x63cc de paso, a BC
+C 0x63d1 0x400 vueltas menos
+C 0x63d3 para la siguiente
+C 0x63dd blanco
+C 0x63f2 la Y, arriba
+C 0x63f8 con la puerta entera
+C 0x6402 la Y nueva
+C 0x6408 la Y del suelo, agachado
+C 0x640c la postura
+C 0x640e lo dibuja
+C 0x6418 la Y, de pie
+C 0x641c la postura
+C 0x6423 lo dibuja
+C 0x642b la X nueva
+C 0x6432 de 0 a 7
+C 0x643c el dibujo de estar de pie
+C 0x6440 lo dibuja
+C 0x6448 los pasos que lleva
+C 0x6449 dos bytes por dibujo
+C 0x6451 la direccion del dibujo
+C 0x645d a la pantalla
+C 0x6469 suena
+C 0x6476 un momento
+C 0x647f con la puerta en el suelo
+C 0x6489 la X nueva
+C 0x6490 de 0 a 7
+C 0x649b 0x5B25: lo mira 0x873C
+C 0x649e el ultimo cuadro
+C 0x64ad negro
+C 0x64c6 y vuelve
+C 0x64ce se copia a si mismo
+C 0x64d4 a cero
+C 0x64e0 amarillo sobre negro
+C 0x64e7 el dibujo de la puerta
+C 0x64ed la copia
+C 0x64f5 32 atributos por fila
+C 0x64fb rojo sobre negro
+C 0x650a la de la derecha
+C 0x6514 la hoja caida
+C 0x6517 48 lineas, 4 columnas
+C 0x6532 cinco
+C 0x654b dos casillas distintas
+C 0x6575 amarillo sobre negro
+C 0x8528 letra 0x20, el espacio
+C 0x8532 letra 0x26, el 5
+C 0x853d en la fila 0
+C 0x8548 en la fila 3
+C 0x8553 en la fila 5
+C 0x8561 en la fila 0
+C 0x856c en la fila 14
+C 0x8577 en la fila 4
+C 0x8582 en la fila 10
+C 0x858d en la fila 7
+C 0x85a0 el color de la fila
+C 0x85ad 254 bytes
+C 0x85b8 0x5B01
+C 0x85d8 su dibujo
+C 0x85e0 su dibujo
+C 0x8600 cinco cada vez
+C 0x8603 la casilla del suelo
+C 0x8618 azul celeste
+C 0x861d blanco vivo
+C 0x8627 amarillo
+C 0x8631 amarillo
+C 0x8640 hasta cero
+C 0x8650 de 0 a 7
+C 0x8656 la X
+C 0x865e el dibujo 0 de trepar
+C 0x8663 agarrado a la cuerda
+C 0x8675 lo dibuja
+C 0x867b el dibujo
+C 0x868c la X
+C 0x8697 lo dibuja
+C 0x86a1 lo dibuja
+C 0x86a9 lo dibuja
+C 0x86ae la postura: 8
+C 0x86b1 lo dibuja
+C 0x86ba teclado
+C 0x86c6 el letrero
+C 0x86cc lo que sale de una columna
+C 0x86d2 lo que habia
+C 0x86d3 lo que venia
+C 0x86d9 la linea de abajo
+C 0x86f9 0x5B00 y 0x5B01
+C 0x8702 la mitad baja
+C 0x8705 la mitad alta
+C 0x870a la direccion de verdad
+C 0x871a 16 bytes
+C 0x8722 0x5B17 y 0x5B18 de un golpe
+C 0x8728 el borde izquierdo de la pantalla
+C 0x872c la postura
+C 0x873f 0x5B25
+C 0x8746 una espera
+C 0x8749 al menu
+C 0x8766 una linea
+C 0x8769 la linea de abajo
+C 0x882d vuelve a ser un inc de
+C 0x8834 el tono, en la palabra prestada
+C 0x884f el mismo color
+C 0x8861 para la columna siguiente
+C 0x8884 es la ultima
+C 0x8898 siete lineas mas abajo
+C 0x88a1 diez letras
+C 0x88a3 lo escribe
+C 0x88ab la colorea
+C 0x88c4 17 columnas
+C 0x88da otra tecla de otra fila
+C 0x88e6 las demas filas no valen
+C 0x88eb el bit 1, sin pulsar
+C 0x88f3 ni el 1 ni el 2
+C 0x88fe 0 es el teclado
+C 0x890a de indice
+C 0x8935 nada: otra vuelta
+C 0x8952 el mismo color
+C 0x8981 la rutina de 0xEB5E
+C 0x898c en la fila 5
+C 0x8997 en la fila 8
+C 0x899c azul celeste
+C 0x89a3 la ultima, verde
+C 0x89ad magenta
+C 0x89c6 en su sitio
+C 0x89ec la mascara
+C 0x89f3 las cinco
+C 0x89f5 el resultado
+C 0x9033 0x5B12 distinto de 0
+C 0x9047 la casilla que pisa
+C 0x905c en HL
+C 0x9063 cuanto falta
+C 0x9067 cero: es aqui
+C 0x9073 0x5B1E distinto de 0
+C 0x907a el dibujo siguiente
+C 0x9087 lo escribe
+C 0x9098 y otra vuelta
+C 0x90a4 la casilla que hay
+C 0x90a7 la otra de la pareja
+C 0x90af lo recuerda
+C 0x90bc la otra de la pareja
+C 0x90cc no esta en esta columna
+C 0x90d2 es esta
+C 0x90db la columna siguiente
+C 0x90ec 0x5BE1
+C 0x90f1 aun no
+C 0x90fb la calavera del libro
+C 0x9103 0x5B22
+C 0x911a para la proxima
+C 0x911f el byte leido
+C 0x9130 bit 0
+C 0x913b bit 2
+C 0x9145 bit 3
+C 0x9151 dos bytes por dibujo
+C 0x9155 la entrada de la lista
+C 0x915d el tamano, a BC
+C 0x916d el color
+C 0x917b X e Y
+C 0x918c los tres bits de la linea
+C 0x9195 las tres de la fila
+C 0x91c8 el dibujo avanza por su lado
+C 0x91d4 ya no baja mas
+C 0x91da la ultima linea de la casilla
+C 0x91df 256 bytes mas
+C 0x91e7 lo recuerda para el color
+C 0x91ee la fila de abajo
+C 0x91f3 ha cambiado de tercio
+C 0x91fa si no, siete lineas mas abajo
+C 0x9213 un atributo
+C 0x923a queda dicho
+C 0x9243 y sus mascaras
+C 0x924c todas menos una
+C 0x9255 con su mascara
+C 0x925e con su mascara
+C 0x9267 con su mascara
+C 0x926d los tres dibujos y sus mascaras
+C 0x9270 el tamano
+C 0x927a los bytes de la fila
+C 0x928c hasta que salga el cero
+C 0x9291 lo que separa las dos puntas
+C 0x92a2 quedan filas
+C 0x92d2 0x40 a 0x4F: solo los dos tercios de arriba
+C 0x92d7 la direccion en la pantalla
+C 0x92ea del primero
+C 0x92ee la casilla
+C 0x9301 el atributo
+C 0x930a quedan columnas
+C 0x9312 su direccion
+C 0x9315 y la de sus atributos
+C 0x936c 0x5B08: 1 es a la izquierda
+C 0x9373 0x5B07
+C 0x937a 0x5B06
+C 0x938a una columna menos en la pantalla
+C 0x9396 0x5B1B: ya no hay
+C 0x93b2 la X
+C 0x93bf ya no esta en la punta
+C 0x93ca no se mueve
+C 0x93cd la X nueva
+C 0x93d5 0x5B06
+C 0x93e1 0x5B08: 0 es a la derecha
+C 0x93e8 0x5B06
+C 0x93ef 0x5B07
+C 0x93ff una columna mas en la pantalla
+C 0x9404 8 pixeles
+C 0x9414 la X
+C 0x941a hasta el centro
+C 0x9421 ya no esta en la punta
+C 0x942c no se mueve
+C 0x942f la X nueva
+C 0x9437 0x5B07
+C 0x9445 en el sitio
+C 0x9452 le da la vuelta
+C 0x9459 le da la vuelta
+C 0x945e el 2
+C 0x947b la recuerda
+C 0x9480 los otros baja
+C 0x948e su sitio entre las guardadas
+C 0x9494 el 4
+C 0x94a6 y vuelve desde alli
+C 0x94b2 y pinta la sala otra vez
+C 0x94c8 la Y nueva
+C 0x94ce hacia arriba, sin moverse a los lados
+C 0x94d1 a la derecha
+C 0x94d4 a la izquierda
+C 0x94e1 la Y nueva
+C 0x94ed la postura
+C 0x94f2 la Y del suelo
+C 0x94fe el 1
+C 0x9503 la Y, 0x58
+C 0x9513 cuanto falta
+C 0x951b la X
+C 0x9525 0x5B09
+C 0x952a suena
+C 0x9530 un cuadro menos
+C 0x9536 la postura
+C 0x953b la Y del suelo
+C 0x9541 la cuenta
+C 0x9545 el 8
+C 0x9554 la X, 8 menos
+C 0x955e cuanto falta
+C 0x9567 0x5B20
+C 0x9574 un cuadro menos
+C 0x957a la postura
+C 0x9587 la X, 8 mas
+C 0x95a4 hacia arriba
+C 0x95a9 la Y nueva
+C 0x95b0 de 0 a 3
+C 0x95b9 hacia abajo
+C 0x95bd aun no ha llegado
+C 0x95c2 la postura: 1
+C 0x95cc la Y, 0x58
+C 0x95d6 en la mitad de arriba sigue
+C 0x95de cuanto falta
+C 0x95ee la cuenta, a cinco: bajando
+C 0x95f3 la postura: 2
+C 0x9624 la posicion nueva
+C 0x963e la columna del mapa
+C 0x9648 la posicion nueva
+C 0x965e es la cuerda corta
+C 0x966d la posicion nueva
+C 0x9696 de momento, si
+C 0x96a4 es esta posicion
+C 0x96ae la pareja siguiente
+C 0x96b4 su columna del mapa
+C 0x96bf 0x5B03
+C 0x96c8 y pinta la sala
+C 0x96d0 0x5B03
+C 0x96d6 se vuelve
+C 0x96d9 y pinta la sala
+C 0x96e1 el color que busca
+C 0x96f7 la posicion, a salvo
+C 0x96f8 un tope
+C 0x96fe contra el de la tabla
+C 0x9703 es este
+C 0x9709 el siguiente
+C 0x970b NZ: ninguno
+C 0x9714 la columna del borde izquierdo
+C 0x9724 la siguiente
+C 0x972f la columna del borde izquierdo
+C 0x9741 la anterior
+C 0x9748 la X del heroe
+C 0x9751 el enemigo tambien va por la izquierda
+C 0x975c el enemigo tambien va por la derecha
+C 0x9777 0x5B24
+C 0x977e se vuelve
+C 0x978b es una de las tres
+C 0x9790 a su caso
+C 0x9799 mira la posicion
+C 0x97a0 ya la tiene
+C 0x97ba tres veces 64
+C 0x97bd la posicion nueva
+C 0x97cb cuanto falta
+C 0x97e2 la postura: 4
+C 0x97eb el borde izquierdo
+C 0x97f1 la posicion nueva
+C 0x97f6 0x5B06
+C 0x97fb la X
+C 0x9802 0x5B07
+C 0xe462 a la primera voz
+C 0xe465 a la segunda
+C 0xe468 a la tercera
+C 0xe496 las tres voces a la vez
+C 0xe4ae las tres voces a la vez
+C 0xe4c3 la cuenta de dos
+C 0xe4d7 un paso menos
+C 0xe4f3 registro 0
+C 0xe505 registro 1
+C 0xe514 registro 8
+C 0xe532 un paso menos
+C 0xe54e registro 2
+C 0xe556 registro 3
+C 0xe55f registro 9
+C 0xe572 lo que durara
+C 0xe583 un paso menos
+C 0xe59f registro 4
+C 0xe5a7 registro 5
+C 0xe5ad lo que durara
+C 0xe5b6 registro 10
+C 0xea64 los colores de ahi
+C 0xea67 un tercio
+C 0xea76 el otro
+C 0xea85 lo abre
+C 0xea93 registro 6
+C 0xea98 una espera de 255 vueltas
+C 0xeaa6 registro 9
+C 0xeaa9 hasta que B llegue a cero
+C 0xeaaf como estaba
+C 0xeabd un byte de la columna
+C 0xeabe la siguiente
+C 0xead2 y al VDP
+C 0xeae1 las vuelca
+C 0xeaef las vuelca
+C 0xeaf5 la primera
+C 0xeb06 SNSMAT
+C 0xeb15 registro 7: todo cerrado
+C 0xeb21 el bit 1 a cero abre el tono
+C 0xeb2c registro 3
+C 0xeb32 registro 2
+C 0xeb39 registro 9
+C 0xeb42 el bit 1 a uno lo cierra
+C 0xeb4e el dibujo
+C 0xeb54 los colores
+C 0xeb5a el volcado, con otra direccion
+C 0xeb5e 4.096 bytes de dibujo
+C 0xeb6a y 512 atributos
+C 0xeb73 del color que se pida
+C 0xeb7b el dibujo
+C 0xeb92 listo para escribir
+C 0xeb9f las 32
+C 0xebaa al VDP
+C 0xebbe la fila siguiente
+C 0xebc5 las ocho filas
+C 0xebcd la direccion de los colores
+C 0xebe5 el mismo color

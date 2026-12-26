@@ -1,0 +1,12 @@
+0x84D0  # la direccion de arranque de la cabecera del tercer BIN: BLOAD"cas:",R salta aqui
+0x5D94  # 0x906C jp (hl): segunda palabra de la primera fila de 0x9937 (posicion 0x0140, el dragon)
+0x5D97  # 0x906C jp (hl): segunda palabra de la segunda fila de 0x9937 (posicion 0x02E0, el mago)
+0xE4BF  # el gancho H.TIMI (0xFD9F): 0xE46E mete aqui jp 0xE4BF, la musica por interrupcion
+0xE5D2  # segundo reproductor de musica: solo lo llama 0xE62A, que es el mismo. No llega nadie
+0xE5EE  # el gancho que pondria 0xE5D2 en H.TIMI
+0x9857  # arranque alternativo: BIOS fuera de la pagina 1 y call 0x84D0. Ninguna palabra lo apunta
+0x5D8E  # tabla de saltos del principio (la llama 0x9027)
+0x665F  # restos del altavoz del Spectrum (call 0x03B5, el BEEPER de su ROM). Ninguna palabra ni salto lleva aqui
+0x6675  # otro resto: ruido por el puerto 0xFE del Spectrum. No llega nadie
+0x6693  # y otro igual, de duracion creciente. No llega nadie
+0x84D3  # tercer byte de la tabla de saltos de 0x84D0: jp 0x88C9. Nadie usa este hueco, pero va entre los que si

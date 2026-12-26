@@ -1,0 +1,86 @@
+# Generado por work/notas.py a partir de work/notas/traslado*.txt
+B 0x9bdc ===== BUSCAR RAM DEBAJO DEL BASIC Y REPARTIR EL SEGUNDO FICHERO =====
+B 0x9bdc Los primeros 276 bytes del segundo fichero "noname" (0x9BDC-0xD6D8). El resto son datos y codigo que van a la
+B 0x9bdc pagina 1 (0x4000-0x7FFF), donde el MSX tiene el BASIC: hace falta encontrar RAM para esa pagina.
+B 0x9bdc La ranura encontrada queda en 0x84CF, un byte antes del tercer fichero, que la vuelve a poner en 0x84F4.
+L 0x9bdc reparte Lo ejecuta el BLOAD ,R del segundo fichero
+C 0x9bdc sin interrupciones: quita el BASIC de la pagina 1
+C 0x9bdd pagina 1
+C 0x9bdf que ranura tiene ahora: la del BASIC
+C 0x9be2 la guarda para volver
+C 0x9be3 parte alta de 0x4000
+C 0x9be5 la pagina en la que busca
+C 0x9be8 busca RAM y la deja puesta
+C 0x9beb copia, haya encontrado RAM o no: nadie mira el 0xFF de 0x84CF
+C 0x9bee la ranura del BASIC
+C 0x9bef otra vez a la pagina 1
+C 0x9bf1 la pone
+C 0x9bf5 vuelve al BASIC, que sigue con el GOTO 20
+L 0x9bf6 copia_trozos Los cinco trozos del fichero, a su sitio
+C 0x9bf6 el marcador: 2.048 bytes de dibujo
+C 0x9bf9 al tercio de abajo de la pantalla en RAM
+C 0x9c01 HL sigue: los 256 atributos del marcador
+C 0x9c09 la musica, el final del mapa y las rutinas del VDP
+C 0x9c0c 1.480 bytes: uno de mas, que pisa el trozo de 0xCE27
+C 0x9c11 las rutinas del final y del dragon, dibujos y casillas
+C 0x9c14 8.815 bytes: hasta 0x7FFC
+C 0x9c19 el resto de la musica y de las rutinas del VDP
+C 0x9c1c pegado a lo de antes
+C 0x9c1f 2.616 bytes, 390 mas de los que trae el fichero: lo que hubiera detras
+C 0x9c24 0x84FC los lleva luego de 0x4000 a 0xDE77
+D 0x9c25 0x9c26 ranura La ranura primaria que prueba
+F 0x9c25 1
+D 0x9c26 0x9c27 subranura La subranura que prueba
+F 0x9c26 1
+D 0x9c27 0x9c28 pagina_alta La parte alta de la direccion que prueba, 0x40
+F 0x9c27 1
+L 0x9c28 ranura_de_pagina La ranura completa que hay en la pagina B
+C 0x9c28 el registro de ranuras primarias
+C 0x9c2b para que B cero no sea el fin
+C 0x9c2e ya esta abajo
+C 0x9c30 dos bits por pagina
+C 0x9c34 la ranura primaria
+C 0x9c39 la tabla EXPTBL del sistema: que ranuras tienen subranuras
+C 0x9c3f bit 7: tiene subranuras
+C 0x9c41 junto a la primaria
+C 0x9c43 cuatro bytes mas alla, la copia del registro de subranuras
+C 0x9c47 el de esta ranura
+C 0x9c4a ya esta abajo
+C 0x9c4c dos bits por pagina
+C 0x9c50 la subranura, a los bits 2 y 3
+C 0x9c54 y todo junto
+L 0x9c56 busca_ram Prueba las ranuras de la 3 a la 0 en la pagina de 0x9C27. La que valga, a 0x84CF; si no hay, 0xFF
+C 0x9c56 empieza por la 3
+C 0x9c5e EXPTBL
+C 0x9c62 bit 7: con subranuras
+C 0x9c64 si: a probarlas una a una
+C 0x9c66 la direccion que se prueba
+C 0x9c6a la ranura
+C 0x9c6d la da por buena
+C 0x9c70 la pone
+C 0x9c73 se puede escribir en ella
+C 0x9c76 encontrada
+C 0x9c77 la ranura siguiente
+C 0x9c7c quedan
+C 0x9c7e 0xFF: no hay RAM
+L 0x9c82 prueba_subranuras Lo mismo con las cuatro subranuras de una ranura
+C 0x9c82 la subranura 0
+C 0x9c86 a los bits 2 y 3
+C 0x9c8a con la marca de subranuras
+C 0x9c8d y la primaria
+C 0x9c92 la direccion que se prueba
+C 0x9c97 la da por buena
+C 0x9c9a la pone
+C 0x9c9d se puede escribir en ella
+C 0x9ca0 encontrada
+C 0x9ca1 la subranura siguiente
+C 0x9ca5 son cuatro
+C 0x9ca9 otra ranura
+L 0x9cab es_ram Z si 16 bytes copiados en 0x4000 se leen igual
+C 0x9cab la direccion que se prueba
+C 0x9cb1 16 bytes de este mismo programa
+C 0x9cb9 los copia
+C 0x9cbd y los compara
+C 0x9cc1 no es RAM
+D 0x9cc7 0x9cf0 relleno Bytes 0x00 y 0xFF: lo que hubiera en la memoria al grabar
+F 0x9cc7 16
